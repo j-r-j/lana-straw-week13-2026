@@ -2538,7 +2538,7 @@ sup.fnm { font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 
    .say the floor's words; .rung.sold = the hammer; .door = bidders turned away), .envelope (a sealed cash envelope), .cardpair (trading card front and back, uncropped). */
 .capitulo { background: linear-gradient(180deg, #2a0710 0%, #5c1019 55%, #8a1a28 100%); color: #f3eee4; text-align: center; padding: 7px 14px 8px; border: 3px double var(--gold-lite); position: relative; }
 .capitulo .cp-n { font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 7pt; font-weight: 800; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-lite); }
-.capitulo .cp-t { font-weight: 900; font-style: italic; font-size: 40pt; line-height: .95; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 0 #2a0710, 0 0 18px rgba(212,181,106,.55); margin: 3px 0 4px; }
+.capitulo .cp-t { font-weight: 900; font-style: italic; font-size: 40pt; line-height: .95; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 0 #2a0710; margin: 3px 0 4px; }
 .capitulo .cp-s { font-style: italic; font-size: 11pt; line-height: 1.25; color: #f6e7c4; }
 .reparto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 .16in; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 5px 0 4px; }
 .reparto h3 { grid-column: 1 / -1; font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 7pt; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--crimson); margin: 0 0 3px; }
@@ -3305,36 +3305,569 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
 .shoewall.fin .plq .dn { grid-column: 1 / 3; }
 .finline { font-family: 'Snell Roundhand', 'Bradley Hand', cursive; font-size: 46pt; line-height: 1; text-align: center; margin-top: 12px; }
 
+/* Week 13: house system. Every Week 13 page carries .w13, and these rules come last so they win.
+   Frame: the shared page frame (.58in sides = 56px, .5in top/bottom; the cover keeps its own .48in).
+   Grid: .g12 = 12 columns on the 704px measure, 18px gutter (one column = 42.2px; c5 = 283px, c6 = 343px, c7 = 403px).
+   Spacing: 6 / 12 / 18 / 24 px (--s1..--s4). Rows in .flow are 18px apart; parts of one block 12px; label to text 6px.
+   Type: one display size per page (hed or title card), then --t-pull 20pt, --t-lead 13pt, --t-body 9.5pt, and labels at 7pt.
+   Labels: .lbl = Helvetica 7pt / 800 / .14em / caps, muted on paper, gold-lite on dark; kickers are the crimson variant.
+   Borders: two styles only: --b-hair (1px rule) and --b-rule (2px ink). Palette: crimson, gold, ink on the cream page. */
+.page.w13 {
+  --s1: 6px; --s2: 12px; --s3: 18px; --s4: 24px;
+  --gut: 18px;
+  --t-pull: 20pt; --t-lead: 13pt; --t-body: 9.5pt; --t-label: 7pt;
+  --b-hair: 1px solid var(--rule);
+  --b-rule: 2px solid var(--ink);
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.page.w13 .runhead { margin-bottom: var(--s3); border-bottom: var(--b-rule); }
+.page.w13 .flow { gap: var(--s3); hyphens: manual; -webkit-hyphens: manual; }
+.page.w13 .flow > .spacer { margin: calc(var(--s3) * -1) 0 0; }
+.page.w13 .g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; }
+.page.w13 .g12 > * { min-width: 0; }
+.page.w13 .c4 { grid-column: span 4; } .page.w13 .c5 { grid-column: span 5; } .page.w13 .c6 { grid-column: span 6; }
+.page.w13 .c7 { grid-column: span 7; } .page.w13 .c8 { grid-column: span 8; } .page.w13 .c12 { grid-column: 1 / -1; }
+.page.w13 .stack { display: flex; flex-direction: column; gap: var(--s2); }
+.page.w13 .lbl { display: block; font: normal 800 var(--t-label)/1.25 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: var(--s1); }
+.page.w13 p.cap .lbl, .page.w13 .cp-s .lbl { display: inline; margin: 0 0 0 4px; }
+.page.w13 p.cap { font-family: Georgia, serif; font-style: italic; font-size: var(--t-body); line-height: 1.3; margin: var(--s1) 0 0; text-align: left; }
+.page.w13 p.cap .lbl { color: var(--crimson); }
+.page.w13 p.cap + p.cap { margin-top: var(--s2); }
+.page.w13 p.cap.strong { font-weight: 900; font-size: 12pt; line-height: 1.15; }
+.page.w13 .kicker { font-size: var(--t-label); letter-spacing: .16em; margin: 0 0 var(--s1); }
+.page.w13 h1.hed { font-size: 38pt; line-height: 1; margin: 0 0 var(--s1); white-space: nowrap; }
+.page.w13 .dek { font-size: 11pt; color: var(--ink); margin: 0; max-width: none; }
+.page.w13 .folio { border-top: var(--b-hair); }
+
+/* Week 13 house: cover */
+.page.w13.cover .cover-bar { height: 30px; justify-content: center; font-size: 7pt; letter-spacing: .14em; }
+.page.w13.cover .cover-mast { top: 46px; align-items: flex-start; }
+.page.w13.cover .issue-badge { border: 0; background: none; padding: 0; min-width: 0; }
+.page.w13.cover .issue-badge .wk { font-size: 13pt; letter-spacing: .32em; margin-right: -.32em; line-height: 1.25; }
+.page.w13.cover .issue-badge .meta { font-size: 7pt; letter-spacing: .14em; margin-top: var(--s1); opacity: 1; color: var(--gold-lite); }
+.page.w13.cover .cover-art img { color: transparent; font-size: 0; }
+.page.w13.cover .subt { padding: 6px 12px 6px 9px; color: #fff; background: rgba(8,10,14,.84); box-shadow: none; }
+.page.w13.cover .subt .who { font-size: 7pt; letter-spacing: .14em; margin-top: 3px; }
+.page.w13.cover .subt.l { left: .48in; }
+.page.w13.cover .subt.r { right: .48in; }
+.page.w13.cover .sold { right: .48in; width: 1.16in; height: 1.16in; box-shadow: 0 3px 12px rgba(0,0,0,.5); }
+.page.w13.cover .sold b { font-size: 24pt; margin: 2px 0; }
+.page.w13.cover .sold small { font-size: 6.8pt; letter-spacing: .08em; }
+
+/* Week 13 house: page 2, the order and the guide */
+.page.w13 .orden { box-shadow: none; }
+.page.w13 .orden .or-t { padding: 8px 14px 6px; letter-spacing: .14em; font-size: var(--t-label); border-bottom: 3px solid var(--gold-lite); }
+.page.w13 .orden .or-t b { font-size: 17pt; }
+.page.w13 .orden .or-set { padding: var(--s2) 14px 0; font-size: 11pt; }
+.page.w13 .orden .or-q { padding: var(--s1) 14px var(--s2); }
+.page.w13 .orden .or-q .q1, .page.w13 .orden .or-q .q2, .page.w13 .orden .or-q .q4 { font-size: var(--t-pull); line-height: 1.12; margin-top: var(--s1); white-space: nowrap; color: #f4f1e8; }
+.page.w13 .orden .or-q .q3 { font-size: 50pt; line-height: .96; margin: var(--s2) 0 var(--s1); color: #ffe98a; }
+.page.w13 .orden .or-f { grid-template-columns: 1fr 2fr; }
+.page.w13 .orden .or-f span { padding: var(--s1) 14px 8px; font-size: 11pt; }
+.page.w13 .orden .or-f small { font-size: var(--t-label); letter-spacing: .14em; }
+.page.w13 .rave { display: block; background: none; border: 0; border-top: var(--b-hair); border-bottom: var(--b-hair); box-shadow: none; padding: var(--s2) 14px; text-align: center; }
+.page.w13 .rave .rv-q { font-size: 17pt; }
+.page.w13 .rave .rv-by { font-size: var(--t-label); letter-spacing: .14em; margin-top: var(--s1); }
+.page.w13 .egrid { background: #fffdf6; border: var(--b-hair); }
+.page.w13 .egrid .eg-h { background: #15161a; padding: 6px 14px 5px; }
+.page.w13 .egrid .eg-h b { font-size: 17pt; }
+.page.w13 .egrid .e { padding: 10px 14px; border-color: var(--rule); }
+.page.w13 .egrid .e .p { top: 11px; right: 14px; font-size: 10pt; line-height: 1; }
+.page.w13 .egrid .e .t { font-size: var(--t-label); line-height: 1.25; }
+.page.w13 .egrid .e .by { font-size: var(--t-label); margin-top: var(--s1); }
+.page.w13 .egrid .e .w, .page.w13 .egrid .e.hero .w { font-size: 14pt; line-height: 1.1; white-space: nowrap; margin-top: var(--s1); }
+.page.w13 .egrid .e.hero .w { color: var(--crimson); }
+.page.w13 .egrid .e.fin .w { font-family: Georgia, serif; font-style: italic; font-weight: 900; color: var(--crimson); }
+
+/* Week 13 house: the three chapter pages (3-5) */
+.page.w13 .capitulo { padding: 8px 14px 10px; }
+.page.w13 .capitulo .cp-n { font-size: var(--t-label); letter-spacing: .3em; }
+.page.w13 .capitulo .cp-t { margin: 4px 0; font-size: 38pt; }
+.page.w13 .capitulo .cp-s .lbl { color: var(--gold-lite); }
+.page.w13 .credits { justify-content: flex-start; gap: 0 28px; border-top: 0; border-bottom: var(--b-hair); padding: var(--s1) 0; margin-top: var(--s1); font-size: 9.5pt; }
+.page.w13 .credits b { font-size: var(--t-label); letter-spacing: .14em; margin-right: 6px; }
+.page.w13 .kicker + * { margin-top: 0; }
+.page.w13 .gasp { font-size: 40pt; }
+.page.w13 .p-cap1 .mid, .page.w13.p-cap1 .mid { align-items: center; }
+.page.w13 .gsheet { box-shadow: none; transform: rotate(1deg); position: relative; }
+.page.w13 .gsheet td.fix s { text-decoration-color: var(--crimson); }
+.page.w13 .gsheet td.fix b { color: var(--crimson); }
+.page.w13 .floorstamp { border-color: var(--crimson); color: var(--crimson); font-size: var(--t-label); }
+.page.w13 .floorstamp b { font-size: 18pt; }
+.page.w13 .groupchat { border-width: 3px; border-radius: 14px; }
+.page.w13 .groupchat .gc-h b { font-size: 9.5pt; }
+.page.w13 .groupchat .gc-h span { font-size: var(--t-label); color: var(--muted); letter-spacing: .06em; }
+.page.w13 .groupchat .who { font-size: 6.8pt; color: var(--muted); letter-spacing: .1em; margin: 4px 0 2px 9px; }
+.page.w13 .groupchat .m { font-size: 9pt; }
+.page.w13 .groupchat .m.huge { font-size: 28pt; padding: 6px 14px 9px; }
+.page.w13 .wq .q { font-family: Georgia, serif; font-style: italic; font-weight: 900; font-size: var(--t-pull); line-height: 1.05; letter-spacing: -.02em; color: var(--ink); }
+.page.w13 .whistle { border-top: var(--b-hair); padding-top: var(--s2); }
+.page.w13 .whistle .wh-k { font-size: var(--t-label); letter-spacing: .14em; font-weight: 800; }
+.page.w13 .whistle .wh-q { font-size: var(--t-lead); line-height: 1.12; margin-top: var(--s1); }
+.page.w13 .receipt { box-shadow: none; transform: none; font-size: 8.6pt; padding: var(--s2) 14px; }
+.page.w13 .probe { border-top: var(--b-rule); padding-top: var(--s2); }
+.page.w13 .probe .pq { font-size: 18pt; line-height: 1.08; }
+.page.w13 .probe .lbl { margin-top: var(--s1); }
+.page.w13 .prox { margin-top: var(--s2); padding: 8px 14px; border-left: 3px solid var(--gold-lite); justify-content: flex-start; gap: 14px; }
+.page.w13 .prox b { font-size: var(--t-label); letter-spacing: .16em; }
+.page.w13 .prox span { font-size: 12pt; }
+/* El Juicio */
+.page.w13 .docket { border-top: var(--b-rule); font-size: var(--t-body); }
+.page.w13 .docket .d { grid-template-columns: .3in 1fr; padding: 10px 0; }
+.page.w13 .docket .sp { font-size: var(--t-label); letter-spacing: .14em; margin-bottom: var(--s1); }
+.page.w13 .docket .t { font-size: 11pt; }
+.page.w13 .docket p { margin-bottom: 4px; }
+.page.w13 .docket p.midq { font-size: 11pt; }
+.page.w13 .docket p.midq b, .page.w13 .docket p b { font-size: var(--t-body); font-style: normal; font-family: Georgia, serif; }
+.page.w13 .docket p.bigq { font-size: 15pt; margin: var(--s1) 0; }
+.page.w13 .docket .st.stq { margin-top: var(--s1); }
+.page.w13 .docket .st.passed { background: var(--crimson); }
+.page.w13 .docket .st.stq small { font-size: var(--t-label); }
+.page.w13 .rail .kicker { white-space: nowrap; }
+.page.w13 .mirrorpitch { font-size: 11pt; line-height: 1.16; margin-bottom: 8px; }
+.page.w13 figure.wire.mirror { position: relative; margin: 0; width: 283px; height: 366px; }
+.page.w13 .phototag { font-size: 9pt; box-shadow: none; background: rgba(12,16,22,.86); }
+.page.w13 .phototag b { font-size: var(--t-label); letter-spacing: .14em; }
+.page.w13 .punch { margin-top: 8px; }
+.page.w13 .punch .s { font-size: 11pt; white-space: nowrap; }
+.page.w13 .punch .q { font-size: var(--t-pull); line-height: 1.02; margin-top: 4px; }
+.page.w13 .punch .lbl { margin-top: var(--s1); }
+.page.w13 .decree { box-shadow: none; border: 1px solid #b9a36b; padding: 10px 18px 12px; }
+.page.w13 .decree .dc-t { font-size: var(--t-label); letter-spacing: .2em; padding-bottom: var(--s1); margin-bottom: var(--s1); border-bottom: 1px solid #b9a36b; }
+.page.w13 .decree p { font-size: 9.5pt; padding-right: 0; white-space: nowrap; letter-spacing: -.005em; }
+.page.w13 .decree p.dc-big { white-space: normal; letter-spacing: -.02em; }
+.page.w13 .decree p.dc-big { white-space: normal; }
+.page.w13 .decree p.dc-big { font-size: var(--t-pull); margin-top: 4px; }
+.page.w13 .decree .seal { right: 18px; bottom: var(--s2); padding: 6px 10px; }
+/* La Subasta */
+.page.w13 .bidladder { box-shadow: none; padding: 0 12px 10px; }
+.page.w13 .bidladder .bl-h { margin: 0 -12px var(--s1); padding: 6px 12px 5px; font-size: var(--t-label); letter-spacing: .14em; }
+.page.w13 .bidladder .rung { grid-template-columns: .52in .46in 1fr; padding: 2px 0; min-height: 30px; }
+.page.w13 .bidladder .rung.rej .tm { line-height: 1.2; }
+.page.w13 .bidladder .rung.rej, .page.w13 .bidladder .rung.sold { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+.page.w13 .bidladder .tm { font-size: var(--t-label); letter-spacing: .06em; }
+.page.w13 .bidladder .who { font-size: 9pt; }
+.page.w13 .bidladder .say, .page.w13 .bidladder .rung.rej .say { font-size: 9pt; }
+.page.w13 .bidladder .say u { font-size: 6.8pt; }
+.page.w13 .bidladder .rung.rej .amt { text-decoration-color: #e0525e; }
+.page.w13 .bidladder .rung.rej .tm { color: #e0525e; }
+.page.w13 .bidladder .rung.sold .say { color: #fff; }
+.page.w13 figure.wire.card { margin: 0; }
+.page.w13 .panicbox { margin-top: var(--s2); box-shadow: none; border-width: 2px; }
+.page.w13 .panicbox .pb-h { font-size: var(--t-label); letter-spacing: .14em; padding: 5px 6px 4px; }
+.page.w13 .panicbox div.l1 { font-size: var(--t-body); padding: var(--s1) 12px 0; }
+.page.w13 .panicbox div.l2 { font-size: 15pt; }
+.page.w13 .panicbox div.l3 { font-size: 21pt; padding-bottom: var(--s2); }
+.page.w13 .novsub { box-shadow: none; padding: 10px 14px; border-top-width: 0; border-bottom-width: 0; }
+.page.w13 .novsub .ns-l { color: #f4dc7a; }
+.page.w13 .novsub .ns-l u { font-size: 6.8pt; letter-spacing: .14em; }
+.page.w13 .novsub .ns-l + .ns-l { margin-top: var(--s2); }
+.page.w13 p.cap.lead { font-size: 11pt; margin-top: var(--s2); }
+.page.w13 p.cap.lead .lbl { display: block; margin: var(--s1) 0 0; }
+.page.w13 .gasp + .lbl { margin-top: var(--s1); }
+.page.w13 figure.wire.card img { margin: 0; }
+.page.w13 .foot .novsub + p.cap { margin-top: var(--s2); }
+.page.w13 .bodyrow { align-items: stretch; }
+.page.w13 .bodyrow > .rail { display: flex; flex-direction: column; }
+.page.w13 .bodyrow > .rail .punch, .page.w13 .bodyrow > .rail .cap.end { margin-top: auto; }
+.page.w13 .p-cap1-chat { align-items: stretch; }
+.page.w13 .p-cap1-chat > .stack { justify-content: space-between; }
+
+/* Week 13 house: page 6, the Bronze Horseshoe */
+.page.w13 .pplmag { box-shadow: none; }
+.page.w13 .pplmag .pm-q { padding: 10px 14px 12px; }
+.page.w13 .pplmag .pm-q small, .page.w13 .shoeduel .sd-c small, .page.w13 .shoeduel .sd-wash .q small { font-size: var(--t-label); font-weight: 800; letter-spacing: .14em; color: var(--muted); }
+.page.w13 .pplmag .pm-q .s { font-size: var(--t-body); margin: 4px 0 var(--s1); }
+.page.w13 .pplmag .pm-q .q { font-size: var(--t-lead); line-height: 1.16; }
+.page.w13 .shoeduel .sd-h { background: linear-gradient(90deg, #2a0710, #5c1019); color: #f6e7c4; border-bottom: 1px solid var(--gold-lite); padding: 6px 14px 5px; font-size: var(--t-label); letter-spacing: .14em; }
+.page.w13 .shoeduel .sd-c { padding: 10px 14px 14px; }
+.page.w13 .shoeduel .sd-c.b { background: linear-gradient(180deg, #eadfca 0%, #fffdf6 55%); }
+.page.w13 .shoeduel .sd-c.b .sd-art b { color: var(--ink); }
+.page.w13 .shoeduel .sd-c.b .stamp { transform: rotate(2deg); }
+.page.w13 .shoeduel .sd-c small { margin-top: var(--s2); }
+.page.w13 .shoeduel .sd-c i { font-size: var(--t-body); line-height: 1.3; margin-top: 3px; }
+.page.w13 .shoeduel .sd-c i.hot { font-size: var(--t-lead); line-height: 1.12; }
+.page.w13 .shoeduel.washbig .sd-wash { grid-template-columns: auto auto; justify-content: center; gap: 0 56px; background: #fffdf6; padding: var(--s3) 14px; }
+.page.w13 .shoeduel.washbig .sd-wash .q { font-size: 58pt; }
+.page.w13 .shoeduel.washbig .sd-wash .q small { margin-bottom: var(--s1); }
+.page.w13 .shoeduel.washbig .sd-h span:last-child { text-transform: none; letter-spacing: .02em; font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 9pt; }
+
+/* Week 13 house: page 7, Rectal Bliss */
+.page.w13 .charter { outline: 0; border: 1px solid #8a6d2f; box-shadow: none; padding: 14px 16px 12px; }
+.page.w13 .charter .ch-h { display: grid; grid-template-columns: 1.12in 1fr; gap: 0 14px; align-items: center; text-align: left; padding-bottom: var(--s2); margin-bottom: 0; }
+.page.w13 .charter .ch-h b { font-size: 26pt; margin: 0 0 4px; }
+.page.w13 .charter .ch-h small { font-size: var(--t-label); letter-spacing: .14em; }
+.page.w13 .charter .ch-h i.logo { display: block; font-size: 8.6pt; line-height: 1.25; margin-top: var(--s1); color: var(--ink); }
+.page.w13 .charter .ch-m { font-size: 11pt; padding: 8px 10px; margin: 0 0 4px; }
+.page.w13 .charter .art { padding: 8px 0; font-size: var(--t-body); }
+.page.w13 .charter .art.last { border-bottom: 0; }
+.page.w13 .charter .art b { font-size: var(--t-label); margin-bottom: 3px; }
+.page.w13 .charter .art i { font-size: var(--t-body); }
+.page.w13 .charter .art small { font-size: var(--t-label); font-weight: 800; letter-spacing: .1em; }
+.page.w13 .charter .art.mission i { font-size: var(--t-lead); color: var(--ink); }
+.page.w13 .charter .ch-sig { padding-right: 0; margin-top: var(--s1); }
+.page.w13 .charter .ch-sig .hand { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 18pt; color: var(--ink); }
+.page.w13 .charter .ch-sig small { font-size: var(--t-label); }
+.page.w13 .p-rectal .top, .page.w13.p-rectal .top { align-items: stretch; }
+.page.w13 .p-rectal .rail, .page.w13.p-rectal .rail { display: flex; flex-direction: column; }
+.page.w13.p-rectal .rail figure.wire { margin: 0; }
+.page.w13.p-rectal .rail p.cap { text-align: center; }
+.page.w13.p-rectal .rail p.cap .lbl { display: block; margin: 4px 0 0; }
+.page.w13 .toetag { margin-top: auto; box-shadow: none; padding: var(--s2) 14px var(--s2) 30px; }
+.page.w13 .toetag > small, .page.w13 .toetag .tt-n span, .page.w13 .toetag .tt-l { font-size: var(--t-label); letter-spacing: .14em; }
+.page.w13 .toetag .tt-n { margin: var(--s1) 0; padding-bottom: var(--s1); }
+.page.w13 .toetag .tt-n b { font-size: 20pt; }
+.page.w13 .toetag i { font-size: var(--t-pull); margin: 4px 0 0; }
+.page.w13 .spiral { box-shadow: none; padding-bottom: var(--s1); }
+.page.w13 .spiral .sp-h { padding: 6px 14px 5px; font-size: var(--t-label); letter-spacing: .14em; margin-bottom: var(--s1); }
+.page.w13 .spiral .sp-h span:last-child { text-transform: none; letter-spacing: .02em; font-family: Georgia, serif; font-style: italic; font-size: 9pt; }
+.page.w13 .spiral .sp-s { border-left: 0; margin: 0 var(--s1) var(--s1); padding: 5px 12px 6px 36px; }
+.page.w13 .spiral .sp-s b { left: 12px; top: 6px; font-size: 18pt; }
+.page.w13 .spiral .sp-s small { font-size: var(--t-label); letter-spacing: .14em; }
+.page.w13 .spiral .sp-s i { font-size: 10.5pt; }
+.page.w13 .spiral .s2 { margin-left: 36px; } .page.w13 .spiral .s3 { margin-left: 66px; }
+.page.w13 .spiral .s4 { margin-left: 96px; } .page.w13 .spiral .s5 { margin-left: 126px; }
+.page.w13 .spiral .s5 small { color: var(--gold-lite); }
+
+/* Week 13 house: page 8, Shorts */
+.page.w13 .rxlabel { border: 1.5px solid var(--ink); border-radius: 0; box-shadow: none; }
+.page.w13 .rxlabel .rx-h { background: var(--ink); padding: 6px 14px 5px; font-size: var(--t-label); }
+.page.w13 .rxlabel .rx-p { padding: 10px 14px 8px; }
+.page.w13 .rxlabel .rx-p small { font-size: var(--t-label); color: var(--muted); }
+.page.w13 .rxlabel .f { padding: 8px 14px; border-top: var(--b-hair); }
+.page.w13 .rxlabel .f b { font-size: var(--t-label); color: var(--muted); }
+.page.w13 .rxlabel.rxbig.rxhero .f i { font-size: 10.5pt; }
+.page.w13 .rxlabel.rxbig.rxhero .f i.big { font-size: 26pt; color: var(--crimson); }
+.page.w13 .rxlabel.rxbig.rxhero .rx-w { background: var(--gold-lite); border-top: 1.5px solid var(--ink); padding: 10px 14px; gap: 0 var(--s3); font-size: 12pt; }
+.page.w13 .rxlabel .rx-w small { font-size: var(--t-label); }
+.page.w13 .short-h { border-top: var(--b-rule); padding-top: var(--s1); margin-bottom: var(--s2); font-size: var(--t-label); letter-spacing: .16em; }
+.page.w13 .short-h span { font-family: Georgia, serif; font-style: italic; text-transform: none; font-size: 9.5pt; letter-spacing: 0; color: var(--ink); font-weight: 400; margin-left: 8px; }
+.page.w13 .rules { align-items: stretch; }
+.page.w13 .recruit { border: 2px solid var(--ink); align-self: start; }
+.page.w13 .recruit .rc-t { font-size: var(--t-label); letter-spacing: .08em; padding: 6px 4px; }
+.page.w13 .rules-r { display: flex; flex-direction: column; gap: var(--s2); }
+.page.w13 .holeq { border: 1.5px solid var(--ink); border-left-width: 1.5px; padding: 10px 14px; }
+.page.w13 .holeq small, .page.w13 .upq .u small { font-size: var(--t-label); letter-spacing: .14em; margin-bottom: 3px; }
+.page.w13 .holeq .s { font-size: var(--t-body); }
+.page.w13 .holeq .h { font-size: 28pt; }
+.page.w13 .rules-r .low { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 162px; column-gap: var(--gut); align-items: stretch; }
+.page.w13 .upq .u, .page.w13 .upq .u.alt { border: 1.5px solid var(--ink); background: #fffdf6; padding: 10px 14px; }
+.page.w13 .upq .u.big.r3 { font-size: var(--t-pull); }
+.page.w13 .rules-r .plate { display: flex; flex-direction: column; justify-content: center; }
+.page.w13 .rules-r .plate .txplate { margin: 0 0 var(--s1); }
+.page.w13 .rules-r .plate .txplate small { font-size: 5pt; }
+.page.w13 .rules-r .plate p.cap { margin: 0; }
+.page.w13 .parade { align-items: center; }
+.page.w13 .parade .pb-sign { text-align: left; }
+.page.w13 .parade .paradesign { text-align: left; }
+.page.w13 .parade .paradesign .ps-s { font-size: 26pt; margin: 4px 0 30px 4px; box-shadow: none; }
+.page.w13 .short-q { font-size: 10pt; margin-bottom: var(--s1); }
+.page.w13 .short-q b { font-size: var(--t-label); letter-spacing: .14em; }
+
+/* Week 13 house: page 9, the Champeens board */
+.page.w13 .macboard { box-shadow: none; }
+.page.w13 .macboard .mb-t { font-family: var(--sans); font-size: var(--t-label); font-weight: 800; letter-spacing: .16em; padding: 5px 12px 4px; }
+.page.w13 .macboard .mb-c small, .page.w13 .macboard .idc .fl small, .page.w13 .macboard .idc .id-f small, .page.w13 .macboard .mb-c.ex .ex-t, .page.w13 .macboard .idc .id-h, .page.w13 .macboard .reqform .rq-f b, .page.w13 .macboard .reqform.w1big .rq-h { font-family: var(--sans); font-size: var(--t-label); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #4a4038; }
+.page.w13 .macboard .mb-c small { margin-bottom: var(--s1); line-height: 1.25; }
+.page.w13 .macboard .mb-c.head { border-bottom: 0; font-size: 24pt; line-height: 1.08; padding: 14px 16px; }
+.page.w13 .macboard .idc .id-h { background: var(--ink); color: #fff; padding: 7px 10px 5px; }
+.page.w13 .macboard .idc .id-b { grid-template-columns: 70px 1fr; padding: 10px 10px 6px; }
+.page.w13 .macboard .idc .ph { height: 84px; }
+.page.w13 .macboard .idc .ph span { font-size: 6.8pt; letter-spacing: .04em; }
+.page.w13 .macboard .idc .fl b { font-size: 10pt; margin-bottom: 4px; }
+.page.w13 .macboard .idc .id-f { margin: 0 10px; padding: 5px 0 4px; align-items: center; }
+.page.w13 .macboard .idc .id-f span { font-family: var(--sans); font-size: 10pt; font-weight: 800; color: var(--ink); }
+.page.w13 .macboard .idc .id-f span em { font-style: normal; font-weight: 900; color: var(--crimson); border: 2px solid var(--crimson); border-radius: 50%; padding: 1px 5px; margin-left: 3px; }
+.page.w13 .macboard .idc .id-f span.burn { font-family: Georgia, serif; font-style: italic; font-size: 13pt; color: var(--crimson); }
+.page.w13 .macboard .mb-c.note { background: #f3e2a6; font-size: 12pt; padding: 12px 14px; }
+.page.w13 .macboard .mb-c.one { padding: 12px 14px; }
+.page.w13 .macboard .mb-c.one p { font-size: var(--t-pull); }
+.page.w13 .macboard .mb-c.ex .ex-t { background: #fff; border: 1px solid var(--ink); border-bottom: 0; padding: 8px 10px 4px; }
+.page.w13 .macboard .reqform { border: 1px solid var(--ink); }
+.page.w13 .macboard .reqform.w1big .rq-h { background: #efe6cf; padding: 6px 12px 5px; }
+.page.w13 .macboard .reqform .rq-f { border-color: var(--rule); }
+.page.w13 .macboard .reqform.w1big .rq-f i { font-family: Georgia, serif; font-style: italic; font-weight: 900; font-size: 18pt; color: var(--ink); }
+.page.w13 .macboard .reqform.w1big .rq-s { border: 2px solid var(--crimson); color: var(--crimson); }
+.page.w13 .macboard .tlogbig { border-width: 1px; }
+.page.w13 .macboard .tlogbig .tl-b { font-size: 8.4pt; }
+
+/* Week 13 house: page 10, the scoreboards */
+.page.w13 .gow { margin: 0; padding: var(--s2) 14px 14px; }
+.page.w13 .gow .tag { font-size: var(--t-label); letter-spacing: .14em; margin: 0 0 var(--s2); }
+.page.w13 .gow .gbars { font-family: var(--sans); display: grid; grid-template-columns: 1.5in 1fr .9in; align-items: center; column-gap: 12px; row-gap: var(--s1); }
+.page.w13 .gow .gbars > div:nth-child(3), .page.w13 .gow .gbars > div:nth-child(6) { font-size: 18pt !important; }
+.page.w13 .gow .bubgrid { grid-template-columns: 1fr 1fr; gap: var(--s1) var(--gut); margin-top: var(--s2); }
+.page.w13 .gow .bubbles small, .page.w13 .gow .bubbles.xl small { font-size: var(--t-label); letter-spacing: .14em; }
+.page.w13 .gow .bubbles.xl:not(.in) .bb { background: var(--crimson); font-size: 17pt; }
+.page.w13 .gow .bubbles.xl.in .bb { font-size: 14pt; }
+.page.w13 .ballshed { margin: 0; border-width: 2px; }
+.page.w13 .ballshed small { font-size: var(--t-label); letter-spacing: .12em; margin-bottom: 3px; }
+.page.w13 .ballshed .bh-q { padding: 8px 14px 9px; }
+.page.w13 .ballshed .bh-r { padding: 8px 14px 9px; }
+.page.w13 .w13-sb { gap: var(--gut); }
+.page.w13 .w13-sb > div { display: flex; flex-direction: column; }
+.page.w13 .w13-sb .sb-h { font-size: var(--t-label); letter-spacing: .16em; margin: 0 0 var(--s1); padding-bottom: 4px; }
+.page.w13 .w13-sb .strip .one { grid-template-columns: minmax(0, 1fr) 3.1em minmax(0, 1fr) 3.1em; column-gap: 6px; font-size: 8pt; }
+.page.w13 .w13-sb .strip .one .sc { font-family: var(--sans); text-align: right; }
+.page.w13 .w13-sb .strip .one > b, .page.w13 .w13-sb .strip .one span.l:not(.sc) { overflow: hidden; text-overflow: clip; }
+.page.w13 .w13-sb .strip .note { font-size: 8pt; line-height: 1.3; }
+.page.w13 .w13-sb table.stand { margin-top: auto; padding-top: var(--s2); table-layout: fixed; border-collapse: collapse; }
+.page.w13 .w13-sb table.stand { margin-top: var(--s2); }
+.page.w13 .w13-sb table.stand th { font-size: var(--t-label); letter-spacing: .12em; }
+.page.w13 .w13-sb table.stand th:nth-child(1) { width: 22px; }
+.page.w13 .w13-sb table.stand th:nth-child(2) { width: 16px; }
+.page.w13 .w13-sb table.stand th:nth-child(4) { width: 36px; }
+.page.w13 .w13-sb table.stand th:nth-child(5) { width: 50px; }
+.page.w13 .w13-sb table.stand td.n { font-family: var(--sans); font-weight: 700; }
+.page.w13 .w13-sb table.stand tr.wc td { border-bottom: var(--b-hair); }
+.page.w13 .w13-sb table.stand .tg { font-size: 7pt; }
+.page.w13 p.legend { font: normal 600 var(--t-label)/1.3 var(--sans); letter-spacing: .06em; color: var(--muted); margin: calc(var(--s3) * -1 + var(--s1)) 0 0; }
+.page.w13 .claimtix.line { background: var(--paper); border-width: 2px; }
+.page.w13 .claimtix small { font-size: var(--t-label); letter-spacing: .12em; }
+.page.w13 .claimtix.line .cx-l { padding: 6px 12px; }
+.page.w13 .claimtix.line .cx-l small { width: 1.1in; }
+.page.w13 .claimtix.line .cx-r { font-size: 12pt; padding: 7px 14px; white-space: normal; }
+.page.w13 .claimtix.line .cx-r small { margin-top: 4px; color: var(--muted); }
+
+/* Week 13 house: page 11, Point After */
+.page.w13 .proxposter { background: linear-gradient(180deg, #2a0710 0%, #5c1019 55%, #8a1a28 100%); border: 3px double var(--gold-lite); outline: 0; padding: var(--s2) 18px var(--s3); }
+.page.w13 .proxposter .pp-top { justify-content: center; font-size: var(--t-label); letter-spacing: .3em; }
+.page.w13 .proxposter .pp-lab { margin-top: var(--s2); font-size: var(--t-label); letter-spacing: .16em; color: #f6e7c4; }
+.page.w13 .proxposter .pp-hq { font-size: 34pt; margin: var(--s1) 0 var(--s3); text-shadow: 0 2px 0 #2a0710; }
+.page.w13 .proxposter .pp-vs2 .c { transform: none; border-top-width: 3px; box-shadow: none; padding: 8px 14px 10px; }
+.page.w13 .proxposter .pp-vs2 .c.l { border-top-color: var(--gold-lite); }
+.page.w13 .proxposter .pp-vs2 .c.r { border-top-color: var(--gold-lite); }
+.page.w13 .proxposter .pp-vs2 small, .page.w13 .proxposter .pp-vs2 em { font-size: var(--t-label); letter-spacing: .14em; }
+.page.w13 .proxposter .pp-vs2 em { color: #5a4a4f; margin-top: 3px; }
+.page.w13 .proxposter .pp-vs2 .v { font-family: var(--sans); font-style: normal; font-size: 14pt; letter-spacing: .1em; }
+.page.w13 .shoewall.fin { justify-content: center; background: #17100d; padding: var(--s4) 18px; }
+.page.w13 .shoewall.fin .plq { padding: var(--s3) 18px var(--s2); }
+.page.w13 .shoewall.fin .plq .r span:first-child, .page.w13 .shoewall.fin .plq .pl-w small, .page.w13 .shoewall.fin .plq .pl-c small { font-size: var(--t-label); letter-spacing: .16em; }
+.page.w13 .shoewall.fin .plq .pl-c { font-size: 15pt; white-space: normal; margin-top: var(--s2); padding-top: var(--s2); }
+.page.w13 .shoewall.fin .plq .pl-c small { margin: 4px 0 0; }
+.page.w13 .finline { font-family: Georgia, serif; font-style: italic; font-weight: 900; font-size: 26pt; color: var(--crimson); margin: 0; }
+.page.w13 .colophon { margin-top: calc(var(--s3) * -1 + var(--s1)); }
+.page.w13 .c3 { grid-column: span 3; } .page.w13 .c9 { grid-column: span 9; }
+.page.w13.p-shorts h1.hed { font-size: 29pt; }
+.page.w13.p-bronze h1.hed { font-size: 36pt; }
+.page.w13 .pplmag .pm-q .q { font-size: 12pt; }
+.page.w13 .shoeduel .sd-c { padding-bottom: 12px; }
+.page.w13 .shoeduel .sd-c small { margin-top: 10px; }
+.page.w13 .shoeduel.washbig .sd-wash { padding: var(--s2) 14px; }
+.page.w13 .shoeduel.washbig .sd-wash .q { font-size: 46pt; }
+.page.w13 .shoeduel.washbig .sd-wash .bx em { width: 88px; height: 88px; border-width: 8px; }
+.page.w13 .shoeduel.washbig .sd-wash .bx b { font-size: 18pt; }
+.page.w13 .charter { padding: 12px 14px 10px; }
+.page.w13 .charter .ch-m { font-size: 10pt; padding: 6px 10px; }
+.page.w13 .charter .art { padding: 5px 0 6px; }
+.page.w13 .charter .art.mission i { font-size: 11pt; }
+.page.w13 .charter .ch-sig .hand { font-size: 16pt; }
+.page.w13 .spiral .sp-s { padding: 4px 12px 5px 36px; margin-bottom: 4px; }
+.page.w13 .spiral .sp-s b { top: 5px; }
+.page.w13 .spiral .sp-s i { font-size: 10pt; }
+.page.w13 .charter .ch-h { grid-template-columns: 1in 1fr; }
+.page.w13 .charter .ch-h b { font-size: 24pt; }
+.page.w13 .charter .art { padding: 4px 0 5px; }
+.page.w13 .charter .art b { margin-bottom: 2px; }
+.page.w13 .spiral .sp-s { margin-bottom: 3px; }
+.page.w13 .spiral .sp-h { margin-bottom: 4px; }
+.page.w13 .recruit .rc-t { white-space: normal; line-height: 1.25; }
+.page.w13 .rxlabel.rxbig.rxhero .f i.big { font-size: 24pt; }
+.page.w13 .rxlabel.rxbig.rxhero .rx-w { font-size: 11pt; padding: 8px 14px; }
+.page.w13 .rxlabel .rx-p { padding: 8px 14px 6px; }
+.page.w13 .rxlabel .f { padding: 6px 14px; }
+.page.w13 .holeq .h { font-size: 26pt; }
+.page.w13 .parade .paradesign .ps-s { font-size: 24pt; margin-bottom: 28px; }
+.page.w13 .macboard .idc .id-f span { white-space: nowrap; font-size: 9pt; }
+.page.w13 .macboard .idc .id-f span em { font-size: 9pt; padding: 1px 4px; }
+.page.w13 .w13-sb { align-items: stretch; }
+.page.w13 .w13-sb table.stand { margin-top: auto; }
+.page.w13 .w13-sb .strip:last-of-type { margin-bottom: var(--s2); }
+.page.w13 .w13-sb .strip .one { grid-template-columns: minmax(0, 1fr) 2.9em minmax(0, 1fr) 2.9em; font-size: 7.8pt; column-gap: 5px; }
+.page.w13 .claimtix.line .cx-r small { font-family: var(--sans); font-style: normal; }
+.page.w13 .ballshed small { letter-spacing: .1em; }
+.page.w13 .w13-sb .strip .one { grid-template-columns: minmax(0, 1fr) 3.4em minmax(0, 1fr) 3.4em; font-size: 7.6pt; column-gap: 4px; }
+.page.w13 .w13-sb .strip .one span.l:not(.sc) { padding-left: 6px; }
+.page.w13 p.cap .lbl { display: block; margin: 4px 0 0; white-space: normal; }
+
+/* Week 13: fix pass. Pages 6-11 share one headline (kicker 7pt + hed 32pt + italic dek 11pt). One quote voice: Georgia italic.
+   One attribution: 7pt sans caps directly BELOW the quote, crimson on paper and gold-lite on dark. One dark section bar
+   (ink, 7pt cream caps, gold-lite Georgia italic on the right). Labels never under 7pt. Two-column rows on pages 3-6 split
+   on the 7/5 line, so every second column starts at x = 477. Narration notes (.crime, .dc-n) are Georgia roman. */
+.page.w13 .runhead { font-size: 7pt; }
+.page.w13 .kicker { font-size: 7pt; letter-spacing: .16em; margin: 0 0 var(--s1); }
+.page.w13 h1.hed, .page.w13.p-shorts h1.hed, .page.w13.p-bronze h1.hed { font-size: 32pt; line-height: 1; margin: 0 0 var(--s1); }
+.page.w13 .dek { font-size: 11pt; font-style: italic; line-height: 1.3; color: var(--ink); margin: 0; }
+.page.w13 .lbl { color: var(--crimson); }
+.page.w13 span.lbl { display: block; }
+.page.w13 .crime, .page.w13 .decree .dc-n { font-family: Georgia, serif; font-style: normal; font-weight: 700; font-size: 10pt; line-height: 1.3; color: var(--ink); margin: var(--s2) 0 0; }
+/* dark section bars */
+.page.w13 .shoeduel .sd-h, .page.w13 .spiral .sp-h { background: var(--ink); color: var(--cream); border-bottom: 0; padding: 6px 14px 5px; font: normal 800 var(--t-label)/1.25 var(--sans); letter-spacing: .14em; text-transform: uppercase; align-items: baseline; }
+.page.w13 .shoeduel .sd-h span:last-child, .page.w13 .shoeduel.washbig .sd-h span:last-child, .page.w13 .spiral .sp-h span:last-child { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 9pt; letter-spacing: .02em; text-transform: none; color: var(--gold-lite); }
+/* cover */
+.page.w13.cover .sold small { font-size: 7pt; letter-spacing: .06em; }
+.page.w13.cover .subt.r { text-align: left; }
+/* p03 */
+.page.w13 .groupchat .who { font-size: 7pt; }
+.page.w13 .groupchat .m { font-family: Georgia, serif; font-style: italic; font-size: 9.5pt; }
+.page.w13 .receipt > div:not(.hd) { font-family: Georgia, serif; font-style: italic; font-size: 9.5pt; line-height: 1.3; }
+.page.w13 .whistle .lbl { margin-top: var(--s1); }
+.page.w13 .p-cap1-chat .wq .q { font-size: 18pt; }
+/* p04 */
+.page.w13 figure.wire.mirror { margin-bottom: var(--s2); }
+.page.w13 .punch .s0 { font-family: Georgia, serif; font-style: italic; font-size: 9.5pt; line-height: 1.25; margin-bottom: 4px; }
+.page.w13 .docket .st.stq { transform: none; }
+.page.w13 .docket .st.stq small { font-size: var(--t-label); }
+.page.w13 .decree .dc-n { font-size: 9pt; font-weight: 400; margin-top: var(--s1); max-width: 64%; }
+/* p05 */
+.page.w13 .bidladder .say u { font-size: 7pt; }
+.page.w13 .novsub .ns-l { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 11pt; line-height: 1.25; color: #f4f1e8; text-shadow: none; }
+.page.w13 .novsub .ns-l u { font: normal 800 var(--t-label)/1.25 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-lite); margin: var(--s1) 0 0; }
+.page.w13 figure.wire.card img { margin: 0; }
+/* p06 */
+.page.w13.p-bronze .shoeduel .sd-two { grid-template-columns: 419px minmax(0, 1fr); }
+.page.w13.p-bronze .shoeduel .sd-art { grid-template-columns: 1.3in 1fr; }
+.page.w13.p-bronze .shoeduel .sd-art svg { width: 1.3in; height: 1.04in; }
+.page.w13.p-bronze .shoeduel .sd-art b, .page.w13.p-bronze .shoeduel .sd-c.g .sd-art b, .page.w13.p-bronze .shoeduel .sd-c.b .sd-art b { color: var(--ink); font-size: 19pt; line-height: 1; }
+.page.w13.p-bronze .shoeduel .sd-c.b { background: linear-gradient(180deg, #efe4cf 0%, #fffdf6 55%); }
+.page.w13.p-bronze .shoeduel .sd-c i { margin-top: var(--s2); }
+.page.w13.p-bronze .shoeduel .sd-c .lbl { margin-top: 4px; }
+.page.w13.p-bronze .pplmag .pm-q .lbl { margin: 4px 0 var(--s1); }
+.page.w13.p-bronze .pplmag .pm-q .lbl:last-child { margin-bottom: 0; }
+.page.w13.p-bronze .pplmag .pm-q .s { margin: 0; }
+.page.w13 .shoeduel.washbig .sd-wash .q .lbl { margin-top: var(--s1); white-space: nowrap; }
+/* p07 */
+.page.w13 .charter .art b { color: var(--crimson); }
+.page.w13 .charter .art small { color: var(--crimson); }
+.page.w13 .spiral .sp-s small { margin-top: 2px; color: var(--crimson); }
+.page.w13 .spiral .s5 small { color: var(--gold-lite); }
+/* p08 */
+.page.w13 .rxlabel.rxbig.rxhero .rx-w { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 11pt; line-height: 1.25; }
+.page.w13 .rxlabel.rxbig.rxhero .rx-w small { font: normal 800 var(--t-label)/1.25 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--crimson); margin: 4px 0 0; }
+.page.w13 .short-h span em { font: normal 800 var(--t-label)/1.25 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--crimson); margin-left: 6px; }
+.page.w13 .holeq .lbl { margin: 4px 0 var(--s2); }
+.page.w13 .holeq .lbl:last-child { margin-bottom: 0; }
+.page.w13 .holeq .s { margin-bottom: 0; }
+.page.w13 .upq .u { font-style: italic; }
+.page.w13 .upq .u .lbl { margin-top: var(--s1); white-space: normal; }
+.page.w13 .recruit { align-self: stretch; display: flex; flex-direction: column; }
+.page.w13 .recruit .rc-t { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.page.w13 .rules-r .plate { justify-content: flex-start; }
+.page.w13 .rules-r .plate .txplate small { font-size: 7pt; letter-spacing: .2em; }
+.page.w13 .short-q { font-style: italic; margin-bottom: var(--s2); }
+.page.w13 .short-q .lbl { margin-top: 4px; }
+/* p09 */
+.page.w13 .macboard .mb-c .lbl { margin-top: var(--s1); }
+.page.w13 .macboard .idc .ph span { font-size: 7pt; }
+.page.w13 .macboard .idc .id-f { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+/* p10 */
+.page.w13 .gow .bubbles .bb, .page.w13 .gow .bubbles.xl .bb { font-family: Georgia, serif; font-style: italic; font-weight: 900; }
+.page.w13 .gow .bubbles.xl small, .page.w13 .gow .bubbles.xl.in small, .page.w13 .gow .bubbles.xl .bb + small { font-size: var(--t-label); letter-spacing: .14em; color: var(--gold-lite); margin: 4px 8px 0; }
+.page.w13 .ballshed .bh-q small { color: var(--crimson); margin: 4px 0 0; }
+.page.w13 .ballshed .bh-r small { color: var(--gold-lite); margin: 4px 0 0; }
+/* p11 */
+.page.w13 .proxposter .pp-hq { margin: var(--s2) 0 var(--s1); }
+.page.w13 .proxposter .pp-lab { margin: 0 0 var(--s3); color: var(--gold-lite); }
+.page.w13 .shoewall.fin .plq .pl-w small { text-indent: .3em; }
+.page.w13 figure.wire.mirror { width: 262px; height: 339px; }
+.page.w13 .mirrorpitch { font-size: 10pt; }
+.page.w13 .decree { padding: 8px 18px 10px; }
+.page.w13 .bidladder .say, .page.w13 .bidladder .rung.rej .say { font-size: 8.6pt; }
+.page.w13 .bidladder .bl-h { white-space: nowrap; }
+.page.w13 .foot > .c5 p.cap.strong { margin-top: var(--s3); }
+.page.w13 .rxlabel.rxbig.rxhero .f i.big { font-size: 22pt; }
+.page.w13 .holeq .lbl { margin-bottom: var(--s1); }
+.page.w13 .short-q { margin-bottom: 8px; }
+.page.w13.p-scores .flow { gap: 14px; }
+.page.w13.p-scores .flow > .spacer { margin-top: -14px; }
+.page.w13.p-scores .gow { padding: 10px 14px 12px; }
+.page.w13.p-scores .gow .bubbles.xl:not(.in) .bb { font-size: 17pt; }
+.page.w13.p-scores .gow .bubbles.xl.in .bb { font-size: 13pt; }
+.page.w13.p-scores .gow .bubgrid { margin-top: var(--s1); }
+.page.w13.p-scores .ballshed .bh-q { font-size: 28pt; padding: 6px 14px 7px; }
+.page.w13.p-scores .ballshed .bh-r { font-size: 17pt; padding: 6px 14px 7px; }
+.page.w13.p-scores .w13-sb table.stand td { padding-top: 1px; padding-bottom: 1px; line-height: 1.25; }
+.page.w13.p-scores .w13-sb .strip .one { grid-template-columns: minmax(0, 1fr) 3em minmax(0, 1fr) 3em; column-gap: 6px; }
+.page.w13.p-scores .claimtix.line .cx-r { font-size: 11pt; padding: 5px 14px; }
+.page.w13 .capitulo { padding: 6px 14px 8px; }
+.page.w13 .capitulo .cp-t { margin: 2px 0; }
+.page.w13 .mirrorpitch { font-size: 9.5pt; line-height: 1.2; }
+.page.w13 .parade .paradesign .ps-s { font-size: 22pt; margin-bottom: 22px; }
+.page.w13 .proxposter .pp-hq { font-size: 32pt; }
+.page.w13 .shoewall.fin { padding: var(--s3) 18px; }
+.page.w13.p-scores .claimtix.line .cx-r { white-space: nowrap; font-size: 10.5pt; padding: 6px 14px; }
+.page.w13 .groupchat .m.huge { font-size: 24pt; padding: 5px 14px 7px; }
+.page.w13 figure.wire.mirror { width: 252px; height: 326px; }
+.page.w13 .punch .q { font-size: 18pt; }
+.page.w13.p-cap2 .prox { margin-top: var(--s1); }
+.page.w13 .rxlabel.rxbig.rxhero .rx-w { font-size: 10pt; padding: 7px 14px; }
+.page.w13 .short-q:last-child { margin-bottom: 0; }
+.page.w13 .receipt .hd { letter-spacing: 0; white-space: nowrap; }
+.page.w13 .macboard .mb-c.ex { display: flex; flex-direction: column; height: 244px; }
+.page.w13 .macboard .mb-c.ex > .reqform, .page.w13 .macboard .mb-c.ex > .tlogbig { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; }
+.page.w13.p-cap3 .bidladder .rung { padding-top: 3px; padding-bottom: 3px; }
+.page.w13.p-scores .claimtix.line .cx-r { white-space: normal; font-size: 11pt; }
+.page.w13.p-scores .w13-sb .strip .one { grid-template-columns: minmax(0, 1fr) 3.3em minmax(0, 1fr) 3.3em; column-gap: 5px; }
+.page.w13 .toetag { padding: var(--s3) 14px var(--s3) 30px; }
+.page.w13 .toetag .tt-n b { font-size: 24pt; }
+.page.w13 .toetag i { font-size: 24pt; line-height: 1.05; }
+.page.w13.p-scores .claimtix.line .cx-r { padding: 4px 14px; }
+.page.w13 .rxlabel .rx-p { padding: 6px 14px 4px; }
+.page.w13 .rxlabel .f { padding: 5px 14px; }
+.page.w13 .holeq .lbl { margin-bottom: 4px; }
+.page.w13 .short-q { margin-bottom: 6px; }
+.page.w13 .parade .paradesign .ps-s::after { height: 20px; }
+
+/* Week 13 p06: The Bronze Horseshoe as a four-panel strip. 2x2 on the 6/6 split; every frame is the same square,
+   2px ink rule, image fully shown inside it (the portrait X-ray sits on an ink lightbox). Captions: numeral + quote + label.
+   Frames are 314px so two rows fit the flow; the pair is centred on the measure. */
+.page.w13 .bzstrip { display: grid; grid-template-columns: 314px 314px; justify-content: center; column-gap: var(--gut); row-gap: var(--s3); }
+.page.w13 .bzstrip .bz-p { margin: 0; min-width: 0; }
+.page.w13 .bzstrip .bz-f { width: 314px; height: 314px; border: var(--b-rule); padding: 4px; background: var(--paper); display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.page.w13 .bzstrip .bz-f.lightbox { background: var(--ink); }
+.page.w13 .bzstrip figcaption { display: flex; align-items: flex-start; gap: var(--s2); margin-top: var(--s1); }
+.page.w13 .bzstrip .bz-n { flex: 0 0 22px; width: 22px; height: 22px; background: var(--crimson); color: var(--cream); font: normal 800 10pt/22px var(--sans); text-align: center; margin-top: 1px; }
+.page.w13 .bzstrip .bz-t { flex: 1 1 auto; min-width: 0; }
+.page.w13 .bzstrip .bz-q { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 11pt; line-height: 1.22; color: var(--ink); margin: 0; }
+.page.w13 .bzstrip .bz-t .lbl { margin-top: 4px; }
+.page.w13 .bzstrip .bz-think { position: relative; display: inline-block; margin: 2px 0 0 10px; padding: 3px 12px 4px; border: var(--b-hair); border-color: var(--muted); border-radius: 14px; background: #fffdf6; font-family: Georgia, serif; font-style: italic; font-size: var(--t-body); line-height: 1.3; color: var(--muted); }
+.page.w13 .bzstrip .bz-think::before, .page.w13 .bzstrip .bz-think::after { content: ""; position: absolute; border: 1px solid var(--muted); background: #fffdf6; border-radius: 50%; }
+.page.w13 .bzstrip .bz-think::before { width: 7px; height: 7px; left: -9px; top: 3px; }
+.page.w13 .bzstrip .bz-think::after { width: 4px; height: 4px; left: -15px; top: -1px; }
+.page.w13 .bzstrip .bz-box { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 2px; }
+.page.w13 .bzstrip .bz-box em { display: block; width: 14px; height: 14px; border: 1.5px solid var(--ink); background: #fffdf6; }
+.page.w13 .bzstrip .bz-box b { font: normal 800 var(--t-label)/1.25 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.page.w13 .bzstrip .bz-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); margin-top: 4px; }
+.page.w13 .bzstrip .bz-line .lbl { margin-top: 0; }
+.page.w13 .bzstrip .bz-stat { flex: 0 0 auto; display: flex; align-items: baseline; gap: var(--s1); }
+.page.w13 .bzstrip .bz-stat span { font: normal 800 var(--t-label)/1.25 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.page.w13 .bzstrip .bz-stat b { font: normal 900 var(--t-lead)/1 var(--sans); color: var(--crimson); font-variant-numeric: tabular-nums; }
+
 </style>
 <div class="rack">
-<section class="page cover novela">
+<section class="page cover novela w13">
   <div class="cover-art">
     <img src="assets/w13_cover_telenovela.jpg" style="object-position:center top" alt="A telenovela poster titled El Precio de Jefferson, Capitulo 1: Justin Jefferson swoons between the Bush, who holds a golden horseshoe, and the Hineys in a velvet robe, while the commissioner in a white suit dangles a velvet pouch, H Town raises a $25 paddle and Boom weeps into a lace handkerchief"/>
   </div>
   <div class="cover-scrim"></div>
   <div class="cover-bar">
-    <span style="white-space:nowrap;letter-spacing:.1em;">&#8220;I had to pull over from driving to read this. Did not disappoint. I&#8217;m thirsty for more.&#8221; &#183; The Bush</span>
-    <span style="white-space:nowrap;">Week 13 &#183; 2026</span>
+    <span>&#8220;I&#8217;m thirsty for more.&#8221; &#183; The Bush</span>
   </div>
   <div class="cover-mast">
-    <div>
-      <div class="mast-brand">Lana Straw Weekly</div>
-      <div class="mast-sub">The Straw</div>
-    </div>
+    <div class="mast-brand">Lana Straw Weekly</div>
     <div class="issue-badge">
       <div class="wk">W13</div>
-      <div class="meta">Dec 9, 2026<br/>Week 13</div>
+      <div class="meta">Dec 9, 2026</div>
     </div>
   </div>
-  <div class="subt" style="left:.3in;top:2.4in;">&#8220;I LOVE CAPITALISM&#8221;<span class="who">El Gal&#225;n &#183; The Bush</span></div>
-  <div class="subt cargo" style="right:.3in;top:2.66in;">&#8220;Anal Fraud&#8221;<span class="who">El Cargo &#183; Amburgers</span></div>
-  <div class="subt" style="right:.16in;top:5.62in;max-width:1.75in;">&#8220;A net loss of $7. Best trade ever!&#8221;<span class="who">El Ex &#183; The Hineys</span></div>
-  <div class="subt" style="left:.16in;top:6.36in;">&#8220;Uhhhhh......What?!?&#8221;<span class="who">El Testigo &#183; H Town</span></div>
-  <div class="subt" style="right:.16in;top:6.52in;">&#8220;Now I am scared&#8221;<span class="who">El Viudo &#183; Boom</span></div>
-  <div class="sold" style="right:.42in;top:1.28in;"><small>Sold &#183; 9:59 p.m.</small><b>$26</b><small>Draft dollars</small></div>
+  <div class="subt l" style="top:228px;">&#8220;I LOVE CAPITALISM&#8221;<span class="who">El Gal&#225;n &#183; The Bush</span></div>
+  <div class="subt r" style="top:540px;width:1.75in;box-sizing:border-box;">&#8220;A net loss of $7. Best trade ever!&#8221;<span class="who">El Ex &#183; The Hineys</span></div>
+  <div class="subt l" style="top:586px;">&#8220;Uhhhhh......<br/>What?!?&#8221;<span class="who">El Testigo &#183; H Town</span></div>
+  <div class="subt r" style="top:614px;width:1.75in;box-sizing:border-box;">&#8220;Now I am scared&#8221;<span class="who">El Viudo &#183; Boom</span></div>
+  <div class="sold" style="top:114px;"><small>Sold &#183; 9:59 p.m.</small><b>$26</b><small>Draft dollars</small></div>
 </section>
 <!-- 02 THE ORDER + EPISODE GUIDE -->
-<section class="page">
+<section class="page w13 p-letter">
   <div class="page-inner">
     <div class="runhead"><span class="sec">Tonight on Lana Straw</span><span class="iss">WEEK 13 &#183; December 9, 2026</span></div>
     <div class="flow">
@@ -3349,60 +3882,58 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
             <div class="q3">&#8220;with lots of<br/>sexual tension&#8221;</div>
             <div class="q4">&#8220;make a major cliffhanger at the end&#8221;</div>
           </div>
-          <div class="or-f"><span><small>Ordered by</small>The Bush</span><span><small>Starring</small>The Bush</span><span><small>Run time</small>&#8220;no more than a 5 minute read&#8221;</span></div>
+          <div class="or-f"><span><small>Starring</small>The Bush</span><span><small>Run time</small>&#8220;no more than a 5 minute read&#8221;</span></div>
         </div>
       </div>
-      <div class="row-fixed" style="margin-top:10px;">
+      <div class="row-fixed">
         <div class="rave">
-          <div class="rv-s"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i><b>First review</b></div>
           <div class="rv-q">&#8220;I had to pull over from driving to read this. Did not disappoint. <em>I&#8217;m thirsty for more.</em>&#8221;</div>
-          <div class="rv-by">The Bush</div>
+          <div class="rv-by">Critics agree &#183; The Bush</div>
         </div>
       </div>
-      <div class="spacer"></div>
-      <div class="row-fixed" style="margin-top:10px;">
+      <div class="row-fixed">
         <div class="egrid">
-          <div class="eg-h"><b>Episode Guide</b><span>Nine episodes &#183; turn the page slowly</span></div>
+          <div class="eg-h"><b>Episode Guide</b></div>
           <div class="eg-c">
-            <div class="e hero"><span class="p">03</span><span class="t">Cap. 1 &#183; La Revelaci&#243;n</span><span class="w">&#8220;Anal<br/>Fraud&#8221;</span><span class="by">Amburgers</span></div>
-            <div class="e hero"><span class="p">04</span><span class="t">Cap. 2 &#183; El Juicio</span><span class="w">&#8220;The Double<br/>Dick&#8221;</span><span class="by">The commissioner</span></div>
-            <div class="e hero"><span class="p">05</span><span class="t">Cap. 3 &#183; La Subasta</span><span class="w">&#8220;my left<br/>testicle&#8221;</span><span class="by">Boom</span></div>
+            <div class="e hero"><span class="p">03</span><span class="t">Cap. 1 &#183; La Revelaci&#243;n</span><span class="w">&#8220;Anal Fraud&#8221;</span><span class="by">Amburgers</span></div>
+            <div class="e hero"><span class="p">04</span><span class="t">Cap. 2 &#183; El Juicio</span><span class="w">&#8220;The Double Dick&#8221;</span><span class="by">The commissioner</span></div>
+            <div class="e hero"><span class="p">05</span><span class="t">Cap. 3 &#183; La Subasta</span><span class="w">&#8220;my left testicle&#8221;</span><span class="by">Boom</span></div>
             <div class="e"><span class="p">06</span><span class="t">The Bronze Horseshoe</span><span class="w">&#8220;At least wash it.&#8221;</span><span class="by">The Hineys</span></div>
             <div class="e"><span class="p">07</span><span class="t">The Secession</span><span class="w">&#8220;Rectal Bliss&#8221;</span><span class="by">Boom</span></div>
             <div class="e"><span class="p">08</span><span class="t">Shorts</span><span class="w">&#8220;rock hard&#8221;</span><span class="by">The Guy Next Door</span></div>
             <div class="e"><span class="p">09</span><span class="t">The Champeens</span><span class="w">&#8220;burner phone&#8221;</span><span class="by">Jerry</span></div>
-            <div class="e"><span class="p">10</span><span class="t">Scoreboards</span><span class="w">&#8220;JJ bites again&#8221;</span><span class="by">The Bush</span></div>
+            <div class="e"><span class="p">10</span><span class="t">Scoreboards &#183; La Cuenta</span><span class="w">&#8220;JJ bites again&#8221;</span><span class="by">The Bush</span></div>
             <div class="e fin"><span class="p">11</span><span class="t">Point After</span><span class="w">Fin</span><span class="by">&#160;</span></div>
           </div>
         </div>
       </div>
+      <div class="spacer"></div>
     </div>
     <div class="folio"><span>Lana Straw Weekly &#183; The Straw</span><span class="pg">W13 &#183; 02</span></div>
   </div>
 </section>
 <!-- EL PRECIO DE JEFFERSON, CAPITULO 1: LA REVELACION -->
-<section class="page">
+<section class="page w13 p-cap p-cap1">
   <div class="page-inner">
     <div class="runhead"><span class="sec">El Precio de Jefferson</span><span class="iss">WEEK 13 &#183; Cap&#237;tulo 1 &#183; Friday Morning</span></div>
     <div class="flow">
       <div class="row-fixed">
         <div class="capitulo">
-          <div class="cp-n">El Precio de Jefferson &#183; Cap&#237;tulo 1</div>
+          <div class="cp-n">Cap&#237;tulo 1</div>
           <div class="cp-t">La Revelaci&#243;n</div>
           <div class="cp-s">A man in first place. A wide receiver he could not afford. A brother who reads the fine print.</div>
         </div>
       </div>
-      <div class="row-fixed" style="margin-top:7px;">
-        <div class="credits"><span><b>El Gal&#225;n</b>The Bush</span><span><b>El Ex</b>The Hineys</span><span><b>El Comisionado</b>The commissioner</span><span><b>El Testigo</b>H Town, his brother</span><span><b>El Viudo</b>Boom</span><span><b>La Joya</b>Jefferson</span></div>
-      </div>
-      <div class="row-fixed" style="display:grid;grid-template-columns:1fr 2.5in;gap:0 .3in;align-items:center;margin-top:10px;">
-        <div style="text-align:center;min-width:0;">
+      <div class="row-fixed g12 mid">
+        <div class="c7">
           <div class="gasp">&#8220;Uhhhhh......<br/>What?!?&#8221;</div>
-          <div style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:6.6pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px;">H Town, the commissioner&#8217;s brother, reading the sheet</div>
+          <div class="lbl">H Town, reading the sheet</div>
+          <p class="crime">Buying Jefferson for $19 left the Bush at $178.<br/>The floor is $180.</p>
+          <p class="cap lead">&#8220;I&#8217;m not AI expert but that doesn&#8217;t seem right&#8221; <span class="lbl">H Town</span></p>
         </div>
-        <div style="min-width:0;">
-          <p class="kicker" style="margin-bottom:4px;">Prueba A &#183; the sheet</p>
-          <div class="gsheet" style="transform:rotate(1deg);margin-right:4px;position:relative;">
+        <div class="c5">
+          <p class="kicker">Prueba A &#183; the sheet</p>
+          <div class="gsheet">
             <table>
               <tr><th style="width:34%;">G</th><th class="hot">H</th></tr>
               <tr class="nm"><td class="dim">&#8230;or Heat</td><td>Texas Tornado</td></tr>
@@ -3412,347 +3943,287 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
             </table>
             <div class="floorstamp">Floor<b>$180</b></div>
           </div>
-          <p style="font-style:italic;font-size:8.3pt;line-height:1.25;margin-top:7px;white-space:nowrap;">&#8220;I&#8217;m not AI expert but that doesn&#8217;t seem right&#8221; <span style="display:block;margin-top:2px;font-style:normal;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:6.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">H Town</span></p>
         </div>
       </div>
-      <div class="row-fixed" style="display:grid;grid-template-columns:3.5in 1fr;gap:0 .22in;align-items:start;margin-top:6px;">
-        <div class="groupchat" style="border-radius:14px;">
-          <div class="gc-h"><b>The league finds out</b><span>Friday &#183; the Bush is asleep</span></div>
-          <div class="who">Amburgers</div>
-          <div class="m">Fudging the numbers</div>
-          <div class="who">H Town</div>
-          <div class="m">Asterisk on the belt behavior there</div>
-          <div class="who">Amburgers</div>
-          <div class="m huge">Anal Fraud</div>
-          <div class="who">H Town &#183; the commissioner&#8217;s brother</div>
-          <div class="m huge">Nepotism</div>
-          <div class="who">The Guy Next Door</div>
-          <div class="m">Well that math don&#8217;t math.</div>
-          <div class="m">So the ai knows more than the humans.</div>
+      <div class="row-fixed g12 p-cap1-chat">
+        <div class="c7">
+          <div class="groupchat">
+            <div class="gc-h"><b>The league finds out</b><span>Friday &#183; the Bush is asleep</span></div>
+            <div class="who">Amburgers</div>
+            <div class="m">Fudging the numbers</div>
+            <div class="who">H Town</div>
+            <div class="m">Asterisk on the belt behavior there</div>
+            <div class="who">Amburgers</div>
+            <div class="m huge">Anal Fraud</div>
+            <div class="who">H Town &#183; the commissioner&#8217;s brother</div>
+            <div class="m huge">Nepotism</div>
+            <div class="who">The Guy Next Door</div>
+            <div class="m">Well that math don&#8217;t math.</div>
+            <div class="m">So the ai knows more than the humans.</div>
+          </div>
         </div>
-        <div>
-          <div class="banner-q" style="text-align:left;padding:8px 0 8px;">
-            <div class="q" style="font-size:22pt;line-height:.98;">&#8220;What is going on. I just woke up&#8221;</div>
-            <div class="a" style="margin-top:7px;">The Bush, half an hour into his own scandal</div>
+        <div class="c5 stack">
+          <div class="wq">
+            <div class="q">&#8220;What is going on.<br/>I just woke up&#8221;</div>
+            <div class="lbl">The Bush, half an hour into it</div>
           </div>
-          <div style="display:grid;grid-template-columns:.5in 1fr;gap:0 8px;align-items:center;margin-top:8px;">
-            <div style="font-family:Georgia,serif;font-weight:900;font-size:58pt;line-height:.62;color:var(--crimson);text-align:center;padding-top:.2in;height:.52in;overflow:hidden;">*</div>
-            <p style="font-style:italic;font-size:12.5pt;line-height:1.2;">&#8220;I can see the asterisk being burned into my forehead already.&#8221;<span style="display:block;font-style:normal;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:6.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px;">The Bush, awake now</span></p>
-          </div>
-          <div class="whistle" style="margin-top:10px;">
-            <div class="wh-k">The Whistleblower &#183; H Town, regretting it</div>
+          <div class="whistle">
             <div class="wh-q">&#8220;Should have kept my mouth shut since Shiney getting JJ back basically screws me&#8221;</div>
+            <div class="lbl">H Town, the whistleblower, regretting it</div>
           </div>
-          <div class="receipt" style="font-size:8.6pt;margin-top:9px;transform:rotate(.6deg);">
+          <div class="receipt">
             <div class="hd">REWARD CLAIM &#183; $2 &#183; PAY TO: H TOWN</div>
-            <div style="font-size:8.6pt;">&#8220;But I would also accept the $2 dollars going to the manager who discovered the error, blew the whistle, and kept the integrity of the league&#8221;</div>
+            <div>&#8220;But I would also accept the $2 dollars going to the manager who discovered the error, blew the whistle, and kept the integrity of the league&#8221;</div>
           </div>
         </div>
       </div>
       <div class="spacer"></div>
       <div class="row-fixed">
         <div class="probe">
-          <div class="pq">&#8220;What other kind of cheating has this Bush been getting away with?&#8221;</div>
-          <div class="pa">The Guy Next Door, widening the probe</div>
+          <div class="pq">&#8220;What other kind of cheating has this Bush<br/>been getting away with?&#8221;</div>
+          <div class="lbl">The Guy Next Door, widening the probe</div>
         </div>
-      </div>
-      <div class="row-fixed" style="margin-top:6px;">
-        <div class="prox"><b>Pr&#243;ximo cap&#237;tulo</b><span>The league must punish a man for $2. Somebody brings a mirror.</span></div>
+        <div class="prox"><b>Pr&#243;ximo cap&#237;tulo</b><span>The fine is $2. The Bush offers a mirror.</span></div>
       </div>
     </div>
     <div class="folio"><span>El Precio de Jefferson &#183; La Revelaci&#243;n</span><span class="pg">W13 &#183; 03</span></div>
   </div>
 </section>
 <!-- EL PRECIO DE JEFFERSON, CAPITULO 2: EL JUICIO -->
-<section class="page">
+<section class="page w13 p-cap p-cap2">
   <div class="page-inner">
-    <div class="runhead"><span class="sec">El Precio de Jefferson</span><span class="iss">WEEK 13 &#183; Cap&#237;tulo 2 &#183; Friday Noon to Saturday Noon</span></div>
+    <div class="runhead"><span class="sec">El Precio de Jefferson</span><span class="iss">WEEK 13 &#183; Cap&#237;tulo 2 &#183; Friday Noon to Saturday Afternoon</span></div>
     <div class="flow">
       <div class="row-fixed">
         <div class="capitulo">
-          <div class="cp-n">El Precio de Jefferson &#183; Cap&#237;tulo 2</div>
+          <div class="cp-n">Cap&#237;tulo 2</div>
           <div class="cp-t">El Juicio</div>
-          <div class="cp-s">&#8220;So much drama over $2, you people and your principles&#8221; <span style="font-style:normal;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:6.2pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lite);">No Gold, All Glory</span></div>
+          <div class="cp-s">&#8220;So much drama over $2, you people and your principles&#8221; <span class="lbl">No Gold, All Glory</span></div>
         </div>
       </div>
-      <div class="row-fixed" style="display:grid;grid-template-columns:1fr 3.12in;gap:0 .2in;align-items:start;margin-top:5px;">
-        <div>
-          <p class="kicker" style="margin-bottom:4px;">The League v. the Bush &#183; In re: $2</p>
-          <div class="docket tight" style="font-size:8.8pt;">
-            <div class="d" style="grid-template-columns:.3in 1fr;"><div class="no">1</div><div><div class="t">Motion to skip to the fixing</div><div class="sp">The commissioner &#183; his brother H Town objects</div><p>&#8220;Now to the nuts and bolts of what we do about it.&#8221;</p><p><b>H Town:</b> &#8220;Way too soon to get to the nuts and bolts of it. We have not even scratched the surface of the hidden visceral rage phase.&#8221;</p><p class="midq"><b>The commissioner:</b> &#8220;I&#8217;m like the husband who immediately goes into fix it mode. And you are my wife brother&#8221;</p></div></div>
-            <div class="d" style="grid-template-columns:.3in 1fr;"><div class="no">2</div><div><div class="t">Motion to pass a hat for the victim</div><div class="sp">The WillieNillies &#183; for the Hineys</div><p class="midq">&#8220;At least let him have 2 more dollars of dignity&#8221;</p><div class="st referred stq">&#8220;I also accept Venmo&#8221;<small>The Hineys</small></div></div></div>
-            <div class="d" style="grid-template-columns:.3in 1fr;"><div class="no">3</div><div><div class="t">Trial by combat, or exile</div><div class="sp">The Hineys, the victim</div><p>&#8220;He honey potted me&#8221;</p><p class="bigq">&#8220;Give him 178 and he has to wrestle all the Ramsays in the pool for 20 minutes&#8221;</p><p><b>The Bush:</b> &#8220;I&#8217;d rather be relegated than face certain death&#8221;</p><p><b>The Bush, by supper:</b> &#8220;Would an acceptable punishment be self relegation? I feel horrible.&#8221;</p><p><b>The Hineys:</b> &#8220;Yes. I volunteer [the Bush] as tribute if I get relegated&#8221;</p><div class="st passed stq">&#8220;No backsies&#8221;<small>The Hineys</small></div></div></div>
-            <div class="d" style="grid-template-columns:.3in 1fr;"><div class="no">4</div><div><div class="t">Motion filed late</div><div class="sp">Boom &#183; after the ruling</div><p class="midq">&#8220;I think the fairest thing would be to put me in the playoffs and not the toilet bowl.&#8221;</p></div></div>
+      <div class="row-fixed g12 bodyrow">
+        <div class="c7">
+          <p class="kicker">The League v. the Bush &#183; In re: $2</p>
+          <div class="docket">
+            <div class="d"><div class="no">1</div><div><div class="t">Motion to skip to the fixing</div><div class="sp">The commissioner &#183; his brother H Town objects</div><p><b>H Town:</b> &#8220;Way too soon to get to the nuts and bolts of it. We have not even scratched the surface of the hidden visceral rage phase.&#8221;</p><p class="midq"><b>The commissioner:</b> &#8220;I&#8217;m like the husband who immediately goes into fix it mode. And you are my wife brother&#8221;</p></div></div>
+            <div class="d"><div class="no">2</div><div><div class="t">Motion that the Bush pay the full $19</div><div class="sp">The WillieNillies &#183; for the Hineys</div><p class="midq">&#8220;At least let him have 2 more dollars of dignity&#8221;</p></div></div>
+            <div class="d"><div class="no">3</div><div><div class="t">Trial by combat, or exile</div><div class="sp">The Hineys, the victim</div><p>&#8220;He honey potted me&#8221;</p><p class="bigq">&#8220;Give him 178 and he has to wrestle all the Ramsays in the pool for 20 minutes&#8221;</p><p><b>The Bush:</b> &#8220;I&#8217;d rather be relegated than face certain death&#8221;</p><p><b>The Bush, by supper:</b> &#8220;Would an acceptable punishment be self relegation? I feel horrible.&#8221;</p><p><b>The Hineys:</b> &#8220;Yes. I volunteer [the Bush] as tribute if I get relegated&#8221;</p><div class="st passed stq">&#8220;No backsies&#8221;<small>The Hineys</small></div></div></div>
           </div>
         </div>
-        <div>
-          <p class="kicker" style="margin-bottom:3px;white-space:nowrap;">Prueba B &#183; the Bush&#8217;s offer for the $2</p>
+        <div class="c5 rail">
+          <p class="kicker">Prueba B &#183; the Bush&#8217;s offer for the $2</p>
           <div class="mirrorpitch">&#8220;This is a Lululemon Mirror that I reprogrammed with a TV inside and espn app that will show your team for Lana during games.&#8221;</div>
-          <figure class="wire" style="margin:5px 0 0;position:relative;width:3.12in;height:4.04in;"><img src="assets/w13_precio_mirror_ai.jpg" alt="A man in a gray hoodie and shorts weeps while taking a mirror selfie. In the tall mirror, a bald bearded man hugs Justin Jefferson by a fireplace and holds up a gold 1-of-1 card marked $26. A sticky note on the mirror reads $178." style="width:3.12in;height:4.04in;object-fit:fill;display:block;"/>
+          <figure class="wire mirror"><img src="assets/w13_precio_mirror_ai.jpg" alt="A man in a gray hoodie and shorts weeps while taking a mirror selfie. In the tall mirror, a bald bearded man hugs Justin Jefferson by a fireplace and holds up a gold 1-of-1 card marked $26. A sticky note on the mirror reads $178." style="width:252px;height:326px;object-fit:fill;display:block;"/>
             <div class="phototag" style="left:4%;top:12%;"><b>El Gal&#225;n</b>The Bush</div>
             <div class="phototag" style="left:47%;top:22.5%;"><b>El Ex</b>The Hineys</div>
-            <div class="phototag" style="left:66%;top:60%;"><b>La Joya</b>Jefferson</div>
           </figure>
           <div class="punch">
+            <div class="s0">&#8220;If you don&#8217;t zoom too far it looks like you have two huge wangs&#8221;</div>
             <div class="s">&#8220;They call it The Divorce Mirror&#8221;</div>
             <div class="q">&#8220;Although some call it The Double Dick&#8221;</div>
-            <div class="by">The commissioner, naming the exhibit</div>
+            <div class="lbl">The commissioner</div>
           </div>
         </div>
       </div>
       <div class="spacer"></div>
-      <div class="row-fixed" style="margin-top:4px;">
-        <div class="decree" style="padding:7px 16px 9px;">
-          <div class="dc-t" style="padding-bottom:4px;margin-bottom:4px;border-bottom:1px solid #b9a36b;">La Sentencia &#183; The commissioner rules &#183; Saturday, 12:14 p.m.</div>
-          <p style="font-size:10.2pt;padding-right:0;">&#8220;To address the Jefferson debacle, he&#8217;s going back on the market for draft dollars only. &#8230; The minimum bid is $17 and</p>
+      <div class="row-fixed">
+        <div class="decree">
+          <div class="dc-t">La Sentencia &#183; The commissioner rules &#183; Saturday, 12:14 p.m.</div>
+          <p>&#8220;To address the Jefferson debacle, he&#8217;s going back on the market for draft dollars only. &#8230; The minimum bid is $17 and</p>
           <p class="dc-big">anything over $19 goes toward<br/>a hemorrhoid game prize.&#8221;</p>
-          <div class="seal">So ordered<small>Jefferson to auction</small></div>
+          <div class="seal">So ordered</div>
+          <div class="dc-n">Hemorrhoid game: the league&#8217;s side game. The extra dollars become its prize.</div>
         </div>
-      </div>
-      <div class="row-fixed" style="margin-top:5px;">
-        <div class="prox"><b>Pr&#243;ximo cap&#237;tulo</b><span>Seven hours. One receiver. The man who loves him most may bid $0.</span></div>
+        <div class="prox"><b>Pr&#243;ximo cap&#237;tulo</b><span>Jefferson goes back on the block. The Bush&#8217;s bid limit: $0.</span></div>
       </div>
     </div>
     <div class="folio"><span>El Precio de Jefferson &#183; El Juicio</span><span class="pg">W13 &#183; 04</span></div>
   </div>
 </section>
 <!-- EL PRECIO DE JEFFERSON, CAPITULO 3: LA SUBASTA -->
-<section class="page">
+<section class="page w13 p-cap p-cap3">
   <div class="page-inner">
     <div class="runhead"><span class="sec">El Precio de Jefferson</span><span class="iss">WEEK 13 &#183; Cap&#237;tulo 3 &#183; Saturday, 3 to 10 p.m.</span></div>
     <div class="flow">
       <div class="row-fixed">
         <div class="capitulo">
-          <div class="cp-n">El Precio de Jefferson &#183; Cap&#237;tulo 3</div>
+          <div class="cp-n">Cap&#237;tulo 3</div>
           <div class="cp-t">La Subasta</div>
           <div class="cp-s">He goes to the highest bidder. The man who bought him first must watch.</div>
         </div>
       </div>
-      <div class="row-fixed" style="display:grid;grid-template-columns:1fr 2.62in;gap:0 .2in;align-items:start;margin-top:8px;">
-        <div class="bidladder">
-          <div class="bl-h"><span>Lot 1 &#183; Justin Jefferson, WR</span><span>Nine bids &#183; four refused</span></div>
+      <div class="row-fixed g12 bodyrow">
+        <div class="c7 bidladder">
+          <div class="bl-h"><span>Lot 1 &#183; Justin Jefferson, WR</span><span>9 bids &#183; 4 didn&#8217;t count</span></div>
           <div class="rung"><div class="amt">$17</div><div class="tm">Open</div><div class="who">The Bush<span class="say">Holds the floor. Bid limit: $0.</span></div></div>
           <div class="rung"><div class="amt">$19</div><div class="tm">3:02</div><div class="who">The Hineys<span class="say"><u>The commissioner</u>&#8220;Now [the Hineys] has to live with the anxiety of what if somebody outbids him at 9:59.59&#8221;</span></div></div>
-          <div class="rung rej"><div class="amt">$15+</div><div class="tm">3:11<br/>Refused</div><div class="who">Boom<span class="say">&#8220;$15 and my left testicle&#8221;</span></div></div>
+          <div class="rung rej"><div class="amt">$15+</div><div class="tm">3:11<br/>No sale</div><div class="who">Boom<span class="say">&#8220;$15 and my left testicle&#8221;</span></div></div>
           <div class="rung rej"><div class="amt">$24</div><div class="tm">3:13<br/>Refused</div><div class="who">Boom &#183; bid limit: $14<span class="say">&#8220;Damn it. I tried to cheat&#8221;</span></div></div>
-          <div class="rung"><div class="amt">$20</div><div class="tm">4:59</div><div class="who">The Jigba<span class="say"><u>The Bush</u>&#8220;Wow, that&#8217;s a gut punch.&#8221;</span></div></div>
+          <div class="rung"><div class="amt">$20</div><div class="tm">4:59</div><div class="who">The WillieNillies<span class="say"><u>The Bush</u>&#8220;Wow, that&#8217;s a gut punch.&#8221;</span></div></div>
           <div class="rung"><div class="amt">$21</div><div class="tm">5:16</div><div class="who">H Town</div></div>
           <div class="rung"><div class="amt">$22</div><div class="tm">5:22</div><div class="who">The Hineys<span class="say"><u>Boom</u>&#8220;[H Town] please&#8221; &#8220;This is the worst case scenario for me&#8221; &#8220;Please someone stop him&#8221;</span></div></div>
-          <div class="rung rej"><div class="amt">$??</div><div class="tm">7:00<br/>Refused</div><div class="who">The Dirges &#183; wrong league<span class="say" style="font-size:8.3pt;">&#8220;The cowards in Premier league won&#8217;t let me bid on Jefferson&#8221;</span></div></div>
+          <div class="rung rej"><div class="amt">$??</div><div class="tm">7:00<br/>Refused</div><div class="who">The Dirges &#183; wrong league<span class="say">&#8220;The cowards in Premier league won&#8217;t let me bid on Jefferson&#8221;</span></div></div>
           <div class="rung"><div class="amt">$23</div><div class="tm">7:05</div><div class="who">H Town<span class="say">&#8220;(Bot tells me max has been reached, but unlike [the Bush] I know how many draft $ I have)&#8221;</span><span class="say"><u>The Hineys</u>&#8220;I didn&#8217;t even want him&#8221;</span></div></div>
           <div class="rung rej"><div class="amt">balls</div><div class="tm">9:24<br/>No sale</div><div class="who">Boom, seeking an appraisal<span class="say">&#8220;how many draft dollars are my balls worth?&#8221;</span></div></div>
           <div class="rung"><div class="amt">$24</div><div class="tm">9:50</div><div class="who">The Hineys</div></div>
           <div class="rung"><div class="amt">$25</div><div class="tm">9:58</div><div class="who">H Town<span class="say">One dollar under his limit.</span></div></div>
-          <div class="rung sold"><div class="amt">$26</div><div class="tm">9:59<br/>Sold</div><div class="who">The Hineys<span class="say" style="color:#fff;">&#8220;Lol&#8221;</span></div></div>
+          <div class="rung sold"><div class="amt">$26</div><div class="tm">9:59<br/>Sold</div><div class="who">The Hineys<span class="say">&#8220;Lol&#8221;</span></div></div>
         </div>
-        <div>
-          <figure class="wire" style="margin:0;"><img src="assets/w13_jj_card_front.jpg" alt="A gold-bordered Straw Chrome trading card of Justin Jefferson in his white Vikings jersey, marked Auction 1 of 1, winning bid 26 draft dollars, owned by Shiny Hineys." style="width:2.62in;height:3.67in;object-fit:fill;border-radius:6px;box-shadow:2px 4px 10px rgba(0,0,0,.35);"/></figure>
-          <p style="font-style:italic;font-size:11pt;line-height:1.2;margin-top:6px;text-align:center;">&#8220;But it feels good to have JJ home. It&#8217;s cold out there&#8221;</p>
-          <p style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:6.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px;text-align:center;">The Hineys, who sold him on Wednesday</p>
-          <div class="panicbox" style="margin-top:9px;">
-            <div class="pb-h">Boom &#183; panic box<small>Plays the Hineys on Sunday</small></div>
+        <div class="c5 rail">
+          <figure class="wire card"><img src="assets/w13_jj_card_front.jpg" alt="A gold-bordered Straw Chrome trading card of Justin Jefferson in his white Vikings jersey, marked Auction 1 of 1, winning bid 26 draft dollars, owned by Shiny Hineys." style="width:223px;height:312px;object-fit:fill;display:block;"/></figure>
+          <p class="cap">&#8220;But it feels good to have JJ home. It&#8217;s cold out there&#8221; <span class="lbl">The Hineys, who sold him Wednesday</span></p>
+          <div class="panicbox">
+            <div class="pb-h">Boom &#183; panic box</div>
             <div class="l1">&#8220;All I know is I hate Shiny and now I am going to lose&#8221;</div>
             <div class="l2">&#8220;All alone&#8221;</div>
             <div class="l3">&#8220;And scared&#8221;</div>
           </div>
-        </div>
-      </div>
-      <div class="row-fixed" style="display:grid;grid-template-columns:2.2in 1fr 1.85in;gap:0 .17in;align-items:start;margin-top:8px;">
-        <div>
-          <div class="envelope" style="height:.9in;">
-            <div class="en-x" style="top:8px;right:8px;">Bid limit: $0</div>
-            <div class="en-b"><b>$1,000</b>CASH &#183; UNMARKED BILLS<br/>plus $17 draft dollars</div>
-          </div>
-          <p style="font-style:italic;font-size:8.8pt;line-height:1.25;margin-top:7px;">&#8220;I&#8217;ll rent JJ for $18&#8221; <span style="font-style:normal;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:6.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson);">The Bush, Friday</span></p>
-          <p style="font-style:italic;font-size:8.8pt;line-height:1.25;margin-top:3px;">&#8220;I am going to bid $17 in draft dollars and $1,000 cash. Delivered in an envelope with unmarked bills.&#8221; <span style="font-style:normal;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:6.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson);">Saturday</span></p>
-        </div>
-        <div>
-          <div class="novsub">
-            <div class="ns-l"><u>El Ex, to the man he outbid</u>&#8220;I can&#8217;t tell if you actually wanted him or if you just wanted to hurt me.&#8221;</div>
-            <div class="ns-l"><u>El Testigo</u>&#8220;Yeah, not risking $25 draft dollars to teach you a lesson&#8221;</div>
-          </div>
-          <p style="font-size:11.5pt;font-weight:900;line-height:1.1;margin-top:6px;"><i>&#8220;Im not mad anymore. Im just impressed&#8221;</i> <b style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:6.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson);white-space:nowrap;">The Bush, watching</b></p>
-        </div>
-        <div>
-        <div class="receipt" style="font-size:8.2pt;">
-          <div class="hd">THE ROUND TRIP</div>
-          <div class="ln"><span>Wed &#183; sold</span><span>+$19</span></div>
-          <div class="ln"><span>Sat &#183; rebought</span><span style="color:var(--crimson);">-$26</span></div>
-          <div class="ln tot"><span>NET</span><span>-$7</span></div>
-          <div class="ft">&#8220;A net loss of $7. Best trade ever!&#8221;</div>
-        </div>
-        <p style="font-style:italic;font-size:8.8pt;line-height:1.25;margin-top:7px;">&#8220;I feel like we both lost that trade now&#8221; <span style="font-style:normal;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:6.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson);">The Hineys, to the Bush</span></p>
+          <p class="cap end">&#8220;A net loss of $7. Best trade ever!&#8221; <span class="lbl">The Hineys</span></p>
         </div>
       </div>
       <div class="spacer"></div>
+      <div class="row-fixed g12 foot">
+        <div class="c7">
+          <div class="novsub">
+            <div class="ns-l">&#8220;I can&#8217;t tell if you actually wanted him or if you just wanted to hurt&#160;me.&#8221;<u>El Ex, to the man he outbid</u></div>
+            <div class="ns-l">&#8220;Yeah, not risking $25 draft dollars to teach you a lesson&#8221;<u>El Otro Pretendiente, $1 short</u></div>
+          </div>
+          </div>
+        <div class="c5">
+          <p class="cap">&#8220;I am going to bid $17 in draft dollars and $1,000 cash. Delivered in an envelope with unmarked bills.&#8221; <span class="lbl">The Bush, Saturday</span></p>
+          <p class="cap strong">&#8220;Im not mad anymore. Im just impressed&#8221; <span class="lbl">The Bush, watching</span></p>
+        </div>
+      </div>
     </div>
     <div class="folio"><span>El Precio de Jefferson &#183; La Subasta</span><span class="pg">W13 &#183; 05</span></div>
   </div>
 </section>
 <!-- THE BRONZE HORSESHOE -->
-<section class="page">
+<section class="page w13 p-bronze">
   <div class="page-inner">
     <div class="runhead"><span class="sec">The Bronze Horseshoe</span><span class="iss">WEEK 13 &#183; One Lucky Charm &#183; Two Owners</span></div>
     <div class="flow">
       <div class="row-fixed">
-        <p class="kicker">Lost &amp; Found &#183; Item 001</p>
-        <h1 class="hed" style="font-size:36pt;margin-bottom:3px;white-space:nowrap;">The Horseshoe Moves Out</h1>
-        <p class="dek" style="margin-bottom:8px;">Gold on Thursday. Bronze by Sunday, and living in the Hineys.</p>
+        <p class="kicker">La Herradura &#183; A Strip in Four Panels</p>
+        <h1 class="hed">The Horseshoe Moves In</h1>
+        <p class="dek">Gold on Thursday. Bronze by Sunday, and living in the Hineys.</p>
       </div>
-      <div class="row-fixed pplmag">
-        <div class="pm-m"><b>People</b><i>Magazien</i><span>Sexiest Man<br/>of the Year</span><small>The Redemption Issue</small></div>
-        <div class="pm-q">
-          <small>The Bush, Monday, pitching his own cover story</small>
-          <p class="s">&#8220;&#8230;creating cover photo for People Magazien&#8217;s Sexiest Man of the Year featuring an article on my redemption story&#8221;</p>
-          <p class="q">&#8220;I can see it now &#8216;he was lost and uninformed but that pain made him a sexy love&#8209;making beast that wins Lana Straw back to back to back for years cause the game is his bitch. Wow, I just got pregnant again talking about how good he is at the rules of Lana Steaw&#8217;&#8221;</p>
-        </div>
-      </div>
-      <div class="row-fixed shoeduel" style="margin-top:9px;">
-        <div class="sd-h"><span>Chain of Custody &#183; Item 001</span><span>Horseshoe, golden. Stored internally.</span></div>
-        <div class="sd-two">
-          <div class="sd-c g">
-            <div class="sd-art"><svg viewBox="20 -8 160 128" aria-hidden="true"><defs><linearGradient id="w13r2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".45" stop-color="#f1c93f"/><stop offset="1" stop-color="#c99a1e"/></linearGradient></defs><g stroke="#f1c93f" stroke-width="2.5" stroke-linecap="round" opacity=".75"><path d="M100 2 V-6"/><path d="M52 14 L45 6"/><path d="M148 14 L155 6"/><path d="M30 50 H22"/><path d="M170 50 H178"/><path d="M34 100 L26 104"/><path d="M166 100 L174 104"/></g><path d="M64 93.2 A44 44 0 1 1 136 93.2" fill="none" stroke="#6b5420" stroke-width="27"/><path d="M64 93.2 A44 44 0 1 1 136 93.2" fill="none" stroke="url(#w13r2g)" stroke-width="21"/><path d="M66 70 A36 36 0 0 1 84 36" fill="none" stroke="#fffbe0" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="#17130c"><circle cx="58.7" cy="53" r="3.2"/><circle cx="74.8" cy="32" r="3.2"/><circle cx="100" cy="24" r="3.2"/><circle cx="125.2" cy="32" r="3.2"/><circle cx="141.3" cy="53" r="3.2"/></g><g fill="#fff"><path d="M146 18 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/><path d="M56 22 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g></svg><div><b>In the Bush</b><span class="stamp">Gold &#183; Oiled</span></div></div>
-            <small>The Bush &#183; Thursday</small><i>&#8220;I got my lineup set, oiled up my Golden Horseshoe, I just cracked a beer and popped an edible. I have my bedtime alarm set for 8:30p.&#8221;</i>
-            <small>The Bush &#183; Saturday</small><i>&#8220;Well, this was a fun season but my luck ran out. I&#8217;ll leave the Golden Horseshoe on the table when I leave for someone else to grab this year.&#8221;</i>
-          </div>
-          <div class="sd-c b">
-            <div class="sd-art"><svg viewBox="20 -8 160 128" aria-hidden="true"><g fill="none" stroke="#6f8f4a" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M78 6 q-6 -5 0 -9 q6 -4 0 -9"/><path d="M100 2 q-6 -5 0 -9 q6 -4 0 -9"/><path d="M122 6 q-6 -5 0 -9 q6 -4 0 -9"/></g><path d="M64 93.2 A44 44 0 1 1 136 93.2" fill="none" stroke="#2e1a0c" stroke-width="27"/><path d="M64 93.2 A44 44 0 1 1 136 93.2" fill="none" stroke="#7c4f2a" stroke-width="21"/><path d="M64 93.2 A44 44 0 1 1 136 93.2" fill="none" stroke="#4f9a78" stroke-width="21" stroke-dasharray="13 27 7 21 19 33 9 18" opacity=".9"/><path d="M64 93.2 A44 44 0 1 1 136 93.2" fill="none" stroke="#9fd6b8" stroke-width="9" stroke-dasharray="5 35 3 25 8 44 4 23" opacity=".8"/><g fill="#17130c"><circle cx="58.7" cy="53" r="3.2"/><circle cx="74.8" cy="32" r="3.2"/><circle cx="100" cy="24" r="3.2"/><circle cx="125.2" cy="32" r="3.2"/><circle cx="141.3" cy="53" r="3.2"/></g><g fill="#5fae9a" stroke="#2f6b5a" stroke-width="1"><path d="M58 100 q-6 10 0 14 q6 -4 0 -14z"/><path d="M70 101 q-4 7 0 10 q4 -3 0 -10z"/><path d="M134 100 q-6 12 0 17 q6 -5 0 -17z"/><path d="M146 88 q-4 7 0 10 q4 -3 0 -10z"/><path d="M100 36 q-4 8 0 11 q4 -3 0 -11z"/></g><ellipse cx="100" cy="116" rx="52" ry="3.5" fill="#5fae9a" opacity=".45"/><g fill="#17130c"><ellipse cx="160" cy="26" rx="3.4" ry="2.4"/><ellipse cx="36" cy="40" rx="3.4" ry="2.4"/></g><g fill="none" stroke="#17130c" stroke-width="1"><path d="M158 24 q-5 -6 1 -7"/><path d="M162 24 q5 -6 -1 -7"/><path d="M34 38 q-5 -6 1 -7"/><path d="M38 38 q5 -6 -1 -7"/></g></svg><div><b>In the Hineys</b><span class="stamp">Bronze &#183; Damp</span></div></div>
-            <small>The Hineys &#183; Saturday night, $26 later</small><i class="hot">&#8220;I&#8217;ll drop Roush to make room for my Golden Horseshoe&#8221;</i>
-            <small>The Hineys &#183; Sunday</small><i>&#8220;He was touched by the Bush. Unlocked his potential.&#8221; &#8220;The way I see it, I paid you $7 to bless him for the rest of the season.&#8221;</i>
-            <small>The WillieNillies &#183; Tuesday</small><i>&#8220;[the Hineys] ESPN says you clenched your playoff berth. Congrats&#8221;</i>
-          </div>
-        </div>
+      <div class="row-fixed bzstrip">
+        <figure class="bz-p">
+          <div class="bz-f"><img src="assets/w13_bronze_puzzled.jpg" alt="Cartoon panel: the Hineys stands in his living room holding a golden horseshoe in both hands, staring at it, baffled." style="width:302px;height:302px;object-fit:fill;display:block;"/></div>
+          <figcaption><span class="bz-n">1</span><div class="bz-t"><p class="bz-q">&#8220;I&#8217;ll drop Roush to make room for my Golden Horseshoe&#8221;</p><span class="lbl">The Hineys &#183; Saturday night</span></div></figcaption>
+        </figure>
+        <figure class="bz-p">
+          <div class="bz-f"><img src="assets/w13_bronze_feelsnice.jpg" alt="Cartoon panel: the Hineys has sat down on the couch, eyes half closed, smiling, quietly content." style="width:302px;height:302px;object-fit:fill;display:block;"/></div>
+          <figcaption><span class="bz-n">2</span><div class="bz-t"><p class="bz-think">oh, that does feel nice.</p></div></figcaption>
+        </figure>
+        <figure class="bz-p">
+          <div class="bz-f lightbox"><img src="assets/w13_bronze_xray.jpg" alt="Cartoon radiograph of a pelvis: a horseshoe sits halfway inside, one end still sticking out." style="width:226.5px;height:302px;object-fit:fill;display:block;"/></div>
+          <figcaption><span class="bz-n">3</span><div class="bz-t"><p class="bz-q">&#8220;At least wash it.&#8221;</p><span class="lbl">The Hineys &#183; Saturday</span></div><div class="bz-box"><em></em><b>Washed?</b></div></figcaption>
+        </figure>
+        <figure class="bz-p">
+          <div class="bz-f"><img src="assets/w13_bronze_wins.jpg" alt="Cartoon panel: the Hineys erupts off the couch in triumph, a golden glow rising from the cushion, the TV behind him showing 113.80 to 106.98." style="width:302px;height:302px;object-fit:fill;display:block;"/></div>
+          <figcaption><span class="bz-n">4</span><div class="bz-t"><p class="bz-q">&#8220;He was touched by the Bush. Unlocked his potential.&#8221;</p><div class="bz-line"><span class="lbl">The Hineys &#183; Sunday</span><span class="bz-stat"><span>Jefferson</span><b>36.4</b></span></div></div></figcaption>
+        </figure>
       </div>
       <div class="spacer"></div>
-      <div class="row-fixed" style="display:grid;grid-template-columns:3.3in minmax(0,1fr);gap:0 .26in;align-items:start;margin-top:8px;">
-        <div class="jungle r3">
-          <div class="jg-b"><small>The Bush &#183; Thursday, told to trim</small>&#8220;I&#8217;m not shaving until I win. It&#8217;s going to be a jungle.&#8221;</div>
-          <div class="jg-z"><b>0</b><span>Shaves<br/>allowed</span></div>
-        </div>
-        <div class="rulesq r3">
-          <small>The Bush &#183; Monday, on the $180 floor he never read</small>
-          <p class="a">&#8220;Do we have more rules or discord channels?&#8221;</p>
-          <small>The Hineys</small>
-          <p class="b">&#8220;Rules for sure&#8221;</p>
-        </div>
-      </div>
-      <div class="spacer"></div>
-      <div class="row-fixed shoeduel washbig" style="margin-top:8px;">
-        <div class="sd-h"><span>Receiving Inspection &#183; Item 001</span><span>Room made: yes &#183; Still lucky: yes</span></div>
-        <div class="sd-wash">
-          <div class="q"><small>The Hineys, to the Bush, about the horseshoe he left on the table</small>&#8220;At least<br/>wash it.&#8221;</div>
-          <div class="bx"><em></em><b>Washed?</b></div>
-        </div>
-      </div>
     </div>
     <div class="folio"><span>The Bronze Horseshoe</span><span class="pg">W13 &#183; 06</span></div>
   </div>
 </section>
-<section class="page">
+<section class="page w13 p-rectal">
   <div class="page-inner">
     <div class="runhead"><span class="sec">The Secession</span><span class="iss">WEEK 13 &#183; Rectal Bliss</span></div>
     <div class="flow">
       <div class="row-fixed">
         <p class="kicker">Mientras Tanto &#183; Boom Starts His Own League</p>
-        <h1 class="hed" style="font-size:38pt;margin-bottom:4px;">RECTAL BLISS</h1>
-        <p class="dek" style="margin-bottom:8px;">Jefferson scored 36.4 for the Hineys. Boom founded a second league before the game ended.</p>
+        <h1 class="hed">Rectal Bliss</h1>
+        <p class="dek">Jefferson scored 36.4 for the Hineys. Boom founded a second league before the game ended.</p>
       </div>
-      <div class="row-fixed" style="display:grid;grid-template-columns:4.22in 1fr;gap:0 .2in;align-items:start;">
-        <div class="charter">
-          <div class="ch-h" style="display:grid;grid-template-columns:1.12in 1fr;gap:0 12px;align-items:center;text-align:left;"><img src="assets/w13_rectal_crest.jpg" alt="A hand-painted round crest: E PLURIBUS ANUS across the top, a crown, toilet paper, a plunger and a swirl of poop around a pink starburst, a banner reading RECTAL BLISS, Fantasy Football League, and a football." style="width:1.12in;height:1.12in;object-fit:fill;display:block;border-radius:50%;"/><div><small>Articles of Founding &#183; A Rival League</small><b>Rectal Bliss</b><small>Founded Sunday, Dec. 6, 2026 &#183; Jefferson still on the field</small><small style="margin-top:5px;letter-spacing:.04em;text-transform:none;font-weight:600;font-family:Georgia,serif;font-style:italic;font-size:7.6pt;color:var(--ink);">&#8220;Here is a more customized piece of art we commissioned for our league logo&#8221;</small></div></div>
+      <div class="row-fixed g12 top">
+        <div class="c7 charter">
+          <div class="ch-h"><img src="assets/w13_rectal_crest.jpg" alt="A hand-painted round crest: E PLURIBUS ANUS across the top, a crown, toilet paper, a plunger and a swirl of poop around a pink starburst, a banner reading RECTAL BLISS, Fantasy Football League, and a football." style="width:1in;height:1in;object-fit:fill;display:block;border-radius:50%;"/><div><b>Rectal Bliss</b><small>Founded Sunday, Dec. 6, 2026 &#183; <span style="white-space:nowrap;">Jefferson still on the field</span></small><i class="logo">&#8220;Here is a more customized piece of art we commissioned for our league logo&#8221;</i></div></div>
           <div class="ch-m">&#8220;Where the rules are clear, the trades are fair, and nobody gets screwed in the ass.&#8221;</div>
-          <div class="art"><b>Preamble</b><i>&#8220;If JJ makes you win, I am turning against Lana Straw&#8221;</i> <small>THE HINEYS:</small> <i>&#8220;To the Peens?&#8221;</i> <small>THE FOUNDER:</small> <i>&#8220;I will create a Rival league named Rectal Bliss&#8221;</i></div>
-          <div class="art"><b>Article I &#183; Grounds and Quality</b><i>&#8220;He caused me to lose. I am starting my own league&#8221; &#8220;It will be way better&#8221;</i></div>
+          <div class="art"><b>Article I &#183; Preamble</b><i>&#8220;If JJ makes you win, I am turning against Lana Straw&#8221;</i> <small>THE HINEYS:</small> <i>&#8220;To the Peens?&#8221;</i> <small>THE FOUNDER:</small> <i>&#8220;I will create a Rival league named Rectal Bliss&#8221;</i></div>
           <div class="art mission"><b>Article II &#183; Mission</b><i>&#8220;I will now dedicate my life to destroying shiny.&#8221;</i></div>
-          <div class="art"><b>Article III &#183; The Founder</b><i>&#8220;I am a damn prophet&#8221;</i></div>
-          <div class="art" style="border-bottom:0;"><b>Article IV &#183; Amendments &#183; Moved by No Gold, All Glory</b><i>&#8220;With blackjack, and hookers. In fact, forget the league!&#8221;</i></div>
-          <div class="ch-sig" style="padding-right:0;">
+          <div class="art"><b>Article III &#183; The Founder</b><i>&#8220;Recital <em class="sic">[sic]</em> Bliss will single-handedly bring down Lana Straw. The only way to stop it is if I don&#8217;t get relegated. Praying &#128591;&#127996; for mercy and to escape rectal judgement&#8221;</i></div>
+          <div class="art last"><b>Article IV &#183; Amendments &#183; Moved by No Gold, All Glory</b><i>&#8220;With blackjack, and hookers. In fact, forget the league!&#8221;</i></div>
+          <div class="ch-sig">
             <div><div class="hand">Boom</div><small>Founder &#183; Commissioner &#183; Prophet</small></div>
           </div>
         </div>
-        <div>
-          <figure class="wire" style="margin:0 0 5px;"><img src="assets/w13_rectal_drowning.jpg" alt="A four-panel cartoon. A hand labeled Boom Baum reaches up out of the sea for help. A second hand reaches down. It high-fives a hand labeled Shiny Hineys. The first hand sinks under the water." style="width:2.92in;height:2.182in;object-fit:fill;"/></figure>
-          <p style="font-size:8.6pt;font-style:italic;line-height:1.3;margin:0 0 8px;text-align:center;">&#8220;No hard feelings Boom. I&#8217;ll still trade with you&#8221; <span style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-style:normal;font-size:6pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">The Hineys</span></p>
-          <div class="memcard">
-            <div class="mc-top"><b>Rectal Bliss</b><span>No. 001 of 001</span></div>
-            <div class="mc-n">BOOM<small>Charter Member</small></div>
-            <div class="f"><b>Expires</b><span>&#8220;Recital <em class="sic">[sic]</em> Bliss will single-handedly bring down Lana Straw. The only way to stop it is if I don&#8217;t get relegated.</span></div>
-            <div class="mc-pray">Praying &#128591;&#127996; for mercy and to escape rectal judgement&#8221;</div>
-            <div class="mc-bar"></div>
+        <div class="c5 rail">
+          <figure class="wire"><img src="assets/w13_rectal_drowning.jpg" alt="A four-panel cartoon. A hand labeled Boom Baum reaches up out of the sea for help. A second hand reaches down. It high-fives a hand labeled Shiny Hineys. The first hand sinks under the water." style="width:283px;height:211px;object-fit:fill;display:block;"/></figure>
+          <p class="cap">&#8220;No hard feelings Boom. I&#8217;ll still trade with you&#8221; <span class="lbl">The Hineys</span></p>
+          <div class="toetag">
+            <small>Season Autopsy &#183; Boom Baum</small>
+            <div class="tt-n"><b>34</b><span>trades</span><b>4&#8209;9</b><span>record</span></div>
+            <div class="tt-l">Last words</div>
+            <i>&#8220;I hate fantasy football&#8221;</i>
           </div>
         </div>
       </div>
       <div class="spacer"></div>
-      <div class="row-fixed" style="display:grid;grid-template-columns:1fr 2.5in;gap:0 .2in;align-items:stretch;">
+      <div class="row-fixed">
         <div class="spiral">
-          <div class="sp-h"><span>Rectal Bliss &#183; The Founder&#8217;s Five&#8209;Step Plan</span><span>Filed Tuesday night</span></div>
-          <div class="sp-s s1"><b>1</b><small>Step one</small><i>&#8220;I am going to start doing drugs instead&#8221;</i></div>
-          <div class="sp-s s2"><b>2</b><small>No Gold, All Glory, financial adviser</small><i>&#8220;I think you should gamble more too&#8221;</i></div>
-          <div class="sp-s s3"><b>3</b><small>The Founder sees the upside</small><i>&#8220;When I am homeless and don&#8217;t have an internet connection then I can&#8217;t play fantasy football and then the jokes on you all&#8221;</i></div>
-          <div class="sp-s s4"><b>4</b><small>The Founder</small><i>&#8220;youll miss me when i am gone&#8221;</i></div>
-          <div class="sp-s s5"><b>5</b><small>The Founder, back where he started</small><i>&#8220;No need. I am starting my own league.&#8221;</i></div>
-        </div>
-        <div class="toetag">
-          <small>Season Autopsy &#183; Boom Baum</small>
-          <div class="tt-n"><b>34</b><span>trades</span><b>4&#8209;9</b><span>record</span></div>
-          <div class="tt-w up"><span>The Hineys, 7&#8209;6, after reading the count of Boom&#8217;s 34 trades</span>&#8220;I guess I am a fraud and am just a glorified Boom Baum&#8217;s bench&#8221;</div>
-          <div class="tt-l">Last words</div>
-          <i style="font-size:25pt;">&#8220;I hate fantasy football&#8221;</i>
+          <div class="sp-h"><span>The Founder&#8217;s Five&#8209;Step Plan</span><span>Called by Jackin&#8217; Goff: &#8220;the full spiral&#8221;</span></div>
+          <div class="sp-s s1"><b>1</b><i>&#8220;I am going to start doing drugs instead&#8221;</i><small>The Founder hits bottom</small></div>
+          <div class="sp-s s2"><b>2</b><i>&#8220;I think you should gamble more too&#8221;</i><small>No Gold, All Glory, financial adviser</small></div>
+          <div class="sp-s s3"><b>3</b><i>&#8220;When I am homeless and don&#8217;t have an internet connection then I can&#8217;t play fantasy football and then the jokes on you all&#8221;</i><small>The Founder sees the upside</small></div>
+          <div class="sp-s s4"><b>4</b><i>&#8220;youll miss me when i am gone&#8221;</i><small>The Founder, packing his bags</small></div>
+          <div class="sp-s s5"><b>5</b><i>&#8220;No need. I am starting my own league.&#8221;</i><small>The Founder, when No Gold offers to check on him</small></div>
         </div>
       </div>
     </div>
     <div class="folio"><span>The Secession &#183; Rectal Bliss</span><span class="pg">W13 &#183; 07</span></div>
   </div>
 </section>
-<section class="page">
+<section class="page w13 p-shorts">
   <div class="page-inner">
     <div class="runhead"><span class="sec">Shorts</span><span class="iss">WEEK 13 &#183; Escenas Breves</span></div>
     <div class="flow">
       <div class="row-fixed">
         <p class="kicker">Shorts &#183; Three Scenes That Cost Nobody $26</p>
-        <h1 class="hed" style="font-size:29pt;margin-bottom:5px;white-space:nowrap;">Rock Hard, Excited for Waivers</h1>
+        <h1 class="hed">Rock Hard, Excited for Waivers</h1>
+        <p class="dek">A cure for Monday nights, a Harvard&#8209;level idea, and a name yelled at a parade.</p>
       </div>
       <div class="row-fixed rxlabel rxbig rxhero">
         <div class="rx-h"><b>Rx</b><span>Lana Straw Pharmacy &#183; No. 0013 &#183; Refills: every Monday</span></div>
-        <div class="rx-p"><div>The Guy Next Door<small>4&#8209;9 &#183; Take at bedtime, Monday &#183; Dak stays on the bench</small></div><div class="pn"><small>Patient notes</small>&#8220;Best Monday night all year&#8221;</div></div>
+        <div class="rx-p"><div>The Guy Next Door<small>4&#8209;9 &#183; Take at bedtime, Monday</small></div></div>
         <div class="f"><b>Before</b><i>&#8220;Every other Monday night, I go to bed feeling like shit, disappointed in my life, disappointed in the choices that I&#8217;ve made, everything that I&#8217;ve done leading up to this point.&#8221;</i></div>
         <div class="f"><b>After</b><i class="big">&#8220;Tonight, I go to bed rock hard, excited for waivers tomorrow.&#8221;</i></div>
-        <div class="rx-w"><div><small>Warning &#183; Dr. Dirges</small>&#8220;Call a doctor if it lasts for longer than 4 hours&#8221;</div><div><small>The patient</small>&#8220;The label on what I took said it should go for at least 8.&#8221;</div></div>
+        <div class="rx-w"><div>&#8220;Call a doctor if it lasts for longer than 4&#160;hours&#8221;<small>Warning &#183; Dr. Dirges</small></div><div>&#8220;The label on what I took said it should go for at&#160;least&#160;8.&#8221;<small>The patient</small></div></div>
       </div>
       <div class="spacer"></div>
       <div class="row-fixed">
-        <div class="short-h">Rules Season <span>how many clubs go up from the Champeens, how many go down from the Premier</span></div>
-        <div style="display:grid;grid-template-columns:1.78in minmax(0,1fr);gap:0 .2in;align-items:stretch;">
-          <div class="recruit">
+        <div class="short-h">Rules Season <span>&#8220;6 up 6 down?&#8221; <em>Dirges, to the Harvard idea</em></span></div>
+        <div class="g12 rules">
+          <div class="c3 recruit">
             <div class="rc-t"><b>Amburgers</b>Champeens, 11&#8209;2 &#183; Now recruiting</div>
-            <img src="assets/w13_shorts_iwantyou.jpg" alt="A recruiting poster in the Uncle Sam style. Amburgers, bearded, in a white cowboy hat and a Cowboys number 9 jersey with a gold title belt over his shoulder, points at the viewer. It reads I WANT YOU FOR 3 UP, 4 DOWN, and 1 hemorrhoid entry, enlist at the nearest Arby's." style="width:1.78in;height:2.36in;object-fit:fill;display:block;"/>
+            <img src="assets/w13_shorts_iwantyou.jpg" alt="A recruiting poster in the Uncle Sam style. Amburgers, bearded, in a white cowboy hat and a Cowboys number 9 jersey with a gold title belt over his shoulder, points at the viewer. It reads I WANT YOU FOR 3 UP, 4 DOWN, and 1 hemorrhoid entry, enlist at the nearest Arby's." style="width:159px;height:211px;object-fit:fill;display:block;"/>
           </div>
-          <div style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+          <div class="c9 rules-r">
             <div class="holeq">
-              <small>Amburgers &#183; Saturday night, the pitch</small>
               <p class="s">&#8220;I have a potential Harvard Business level idea for Lana Straw as a whole. &#8230; Be ready to gird your rears.&#8221;</p>
-              <small>Amburgers &#183; Sunday morning, the correction</small>
+              <span class="lbl">Amburgers &#183; Saturday night, the pitch</span>
               <p class="s" style="margin:0;">&#8220;Dang I should said</p>
               <p class="h">&#8216;Lana Straw as a hole&#8217;</p>
               <p class="s" style="margin:0;">instead of whole.&#8221;</p>
+              <span class="lbl">Amburgers &#183; Sunday morning, the correction</span>
             </div>
-            <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .14in;align-items:stretch;flex:1;">
-              <div class="upq"><div class="u big alt r3"><small>Boom &#183; 11th of 12 in the Premier, with a counteroffer</small>&#8220;What about 1 down and 1 up?&#8221;</div></div>
-              <div style="display:flex;align-items:center;gap:7px;">
-                <img src="assets/w13_shorts_plate.jpg" alt="The back of a white Cadillac Escalade on a wet highway. Its Texas license plate reads 3UPDWN3." style="width:.5in;height:.889in;object-fit:fill;display:block;"/>
-                <div><div class="txplate" style="margin:0 0 3px;"><small>Texas</small>3UPDWN3</div><p style="font-size:7pt;font-style:italic;line-height:1.15;margin:0;width:1.05in;">Jerry: &#8220;Just passed [Amburgers] on the highway&#8221;</p></div>
-              </div>
+            <div class="low">
+              <div class="upq"><div class="u big alt r3">&#8220;What about 1 down and 1 up?&#8221;<span class="lbl">Boom &#183; 11th of 12, counteroffer</span></div></div>
+              <div class="plate"><div class="txplate"><small>Texas</small>3UPDWN3</div><p class="cap">&#8220;Just passed [Amburgers] on the highway&#8221; <span class="lbl">Jerry</span></p></div>
             </div>
           </div>
         </div>
       </div>
       <div class="spacer"></div>
       <div class="row-fixed">
-        <div class="short-h">The Parade <span>Brevard Christmas parade &#183; Saturday</span></div>
-        <div class="paradebig">
-          <div class="pb-sign"><div class="paradesign"><div class="ps-s">CARLIE<br/>IRSAY!</div></div></div>
-          <div class="pb-t"><div><small>Yelled his real name</small><b>several yells</b><em>0 looks</em></div><div class="y"><small>Yelled his team name</small><b>1 yell</b><em>1 look</em></div></div>
-          <div class="pb-q"><p class="short-q"><b>The Otter</b>&#8220;So I just saw Spencer watching my soccer club walk by in the Brevard Christmas parade and after yelling his name several times without a response yelled &#8216;Carlie Irsay&#8217; and immediately caught his loving and kind gaze.&#8221;</p><p class="short-q" style="margin:0;"><b>Carlie Irsay</b>&#8220;Now I gotta come up with another name!&#8221;</p></div>
+        <div class="short-h">The Parade</div>
+        <div class="g12 parade">
+          <div class="c3 pb-sign"><div class="paradesign"><div class="ps-s">CARLIE<br/>IRSAY!</div></div></div>
+          <div class="c9 pb-q"><p class="short-q">&#8220;So I just saw Spencer watching my soccer club walk by in the Brevard Christmas parade and after yelling his name several times without a response yelled &#8216;Carlie Irsay&#8217; and immediately caught his loving and kind gaze.&#8221;<span class="lbl">The Otter</span></p><p class="short-q">&#8220;Now I gotta come up with another name!&#8221;<span class="lbl">Carlie Irsay</span></p></div>
         </div>
       </div>
     </div>
@@ -3760,129 +4231,119 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
   </div>
 </section>
 <!-- THE CHAMPEENS: MAC DOESN'T EXIST -->
-<section class="page">
+<section class="page w13 p-champs">
   <div class="page-inner">
-    <div class="runhead"><span class="sec">The Champeens</span><span class="iss">WEEK 13 &#183; The Champeens &#183; Three clubs are in</span></div>
+    <div class="runhead"><span class="sec">The Champeens</span><span class="iss">WEEK 13 &#183; Three clubs are in</span></div>
     <div class="flow">
       <div class="row-fixed">
-        <p class="kicker">The Champeens &#183; Meanwhile, downstairs</p>
-        <h1 class="hed" style="font-size:38pt;margin-bottom:4px;">&#8220;Mac Doesn&#8217;t Exist&#8221;</h1>
-        <p class="dek" style="margin-bottom:9px;">Mac Attack is 6&#8209;7. Jerry, in last place, says nobody is driving it.</p>
+        <p class="kicker">Meanwhile, downstairs</p>
+        <h1 class="hed">&#8220;Mac Doesn&#8217;t Exist&#8221;</h1>
+        <p class="dek">Mac Attack is 6&#8209;7. Jerry, in last place, says nobody is driving it.</p>
       </div>
-
-      <div class="row-fixed macboard tall">
-        <svg class="mb-str" viewBox="0 0 690 748" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#c1121f" stroke-width="2.2" stroke-linecap="round"><path d="M259 46 L598 54"/><path d="M259 46 L112 266"/><path d="M259 46 L342 262"/><path d="M598 54 L574 266"/><path d="M112 266 L164 404"/><path d="M342 262 L504 398"/><path d="M574 266 L504 398"/></g></svg>
-        <div class="mb-t">Case File &#183; Who Is Mac Attack?</div>
-        <div class="mb-c head" style="left:16px;top:46px;width:486px;transform:rotate(-.5deg);">
-          <small>Jerry, 12th of 12, cracking the case</small>
+      <div class="row-fixed macboard tall" style="height:761px;">
+        <svg class="mb-str" viewBox="0 0 690 761" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#a3121f" stroke-width="2" stroke-linecap="round"><path d="M231 48 L573 48"/><path d="M231 48 L174 330"/><path d="M573 48 L516 330"/><path d="M516 330 L516 490"/></g></svg>
+        <div class="mb-t">Who Is Mac Attack?</div>
+        <div class="mb-c head" style="left:12px;top:48px;width:438px;transform:rotate(-.4deg);">
           &#8220;I hate to break it to you but Mac doesn&#8217;t exist. It&#8217;s just Scott&#8217;s burner phone to pull the strings on this league.&#8221;
+          <span class="lbl">Jerry, 12th of 12, cracking the case</span>
         </div>
-        <div class="mb-c idc" style="left:522px;top:54px;width:152px;transform:rotate(1.6deg);">
+        <div class="mb-c idc" style="left:468px;top:48px;width:210px;transform:rotate(.6deg);">
           <div class="id-h">Champeens &#183; Owner ID</div>
           <div class="id-b"><div class="ph"><b>?</b><span>No photo<br/>on file</span></div><div class="fl"><small>Club</small><b>Mac Attack</b><small>Record</small><b>6&#8209;7</b><small>Owner</small><b>Mac</b></div></div>
-          <div class="id-f"><small>Phone</small><span>burner</span></div>
+          <div class="id-f"><small>Last move</small><span>Benched Purdy <em>33.32</em></span></div>
+          <div class="id-f"><small>Phone</small><span class="burn">burner</span></div>
         </div>
-        <div class="mb-c note" style="left:14px;top:266px;width:196px;transform:rotate(-2deg);">
-          <small>The Dirges &#183; Thursday</small>
+        <div class="mb-c note" style="left:12px;top:330px;width:324px;transform:rotate(-.6deg);">
           <p>&#8220;Imagine if this is the first post Mac interacts with all season&#8221;</p>
+          <span class="lbl">The Dirges, replying to Jerry&#8217;s &#8220;I&#8217;ll never leave the peens.&#8221;</span>
         </div>
-        <div class="mb-c ev" style="left:228px;top:262px;width:228px;transform:rotate(1deg);">
-          <small>Evidence &#183; Sunday&#8217;s lineup</small>
-          <div class="ev-r"><span>BENCH</span><b>Brock Purdy</b><em>33.32</em></div>
-          <p>Mac benched Purdy. Mac Attack 88.30, Jerry 112.48.</p>
+        <div class="mb-c one" style="left:354px;top:330px;width:324px;transform:rotate(.4deg);">
+          <p>&#8220;Yea manually<br/>does it&#8221;</p>
+          <span class="lbl">Amburgers, asked if the commissioner reseeds the semis by hand</span>
         </div>
-        <div class="mb-c one" style="left:474px;top:266px;width:200px;transform:rotate(-1.4deg);">
-          <small>Amburgers, asked if Scott sets the playoff bracket by hand</small>
-          <p>&#8220;Yea manually does it&#8221;</p>
-        </div>
-        <div class="mb-c ex" style="left:14px;top:404px;width:300px;transform:rotate(-.8deg);">
-          <div class="ex-t">Exhibit A &#183; Celery sticks, 5&#8209;8</div>
+        <div class="mb-c ex" style="left:12px;top:490px;width:324px;">
+          <div class="ex-t">Exhibit A &#183; Celery sticks, 5&#8209;8, definitely exists</div>
           <div class="reqform w1big">
-            <div class="rq-h">Form W&#8209;1 &#183; Request for a Season Wrapped</div>
+            <div class="rq-h">Form W&#8209;1 &#183; Season Wrapped Request</div>
             <div class="rq-f"><b>Applicant</b><span>Celery sticks</span></div>
             <div class="rq-f"><b>Reason for request</b><i>&#8220;I want it because others got it.&#8221;</i></div>
             <div class="rq-f" style="border-bottom:0;"><b>Special instructions</b><i>&#8220;Be nice to me.&#8221;</i></div>
             <div class="rq-s">Approved</div>
           </div>
         </div>
-        <div class="mb-c ex" style="left:334px;top:398px;width:340px;transform:rotate(.7deg);">
-          <div class="ex-t">Exhibit B &#183; 10&#8209;3 &#183; Clinched, in 2nd</div>
+        <div class="mb-c ex" style="left:354px;top:490px;width:324px;">
+          <div class="ex-t">Exhibit B &#183; 10&#8209;3, clinched, phone never rang</div>
           <div class="tlogbig">
             <div class="tl-h">CHASE IS MY LEADER<br/>OFFICIAL TRADE LOG &#183; 2026</div>
             <table>
               <tr><th style="width:22%;">DATE</th><th>SENT</th><th>GOT</th></tr>
-              <tr><td></td><td></td><td></td></tr>
               <tr><td></td><td></td><td></td></tr>
             </table>
             <div class="tl-t"><span>TOTAL TRADES</span><span>0</span></div>
             <div class="tl-b">LANA STRAW BOT: &#8220;The waiver wire saw 11 adds and 11 drops. The trade block saw nothing.&#8221;</div>
           </div>
         </div>
-        <div class="mb-stamp" style="left:150px;top:658px;"><small>Waiver desk &#183; the opposite problem</small>Carlie Irsay: <b>93</b> pickups.</div>
       </div>
     </div>
     <div class="folio"><span>The Champeens &#183; Mac Doesn&#8217;t Exist</span><span class="pg">W13 &#183; 09</span></div>
   </div>
 </section>
 <!-- SCOREBOARDS: both flights, Week 14 stakes, Desk in brief -->
-<section class="page">
+<section class="page w13 p-scores">
   <div class="page-inner">
-    <div class="runhead"><span class="sec">Scoreboards</span><span class="iss">WEEK 13 &#183; Premier &#183; Champeens</span></div>
+    <div class="runhead"><span class="sec">Scoreboards</span><span class="iss">WEEK 13 &#183; La Cuenta</span></div>
     <div class="flow">
-      <div class="gow row-fixed" style="margin-bottom:6px;padding:8px 14px 9px;">
-        <p class="tag" style="margin-bottom:6px;">Premier Game of the Week &#183; By 6.82 &#183; One of these bars cost $26</p>
-        <div style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;display:grid;grid-template-columns:1.5in 1fr .9in;align-items:center;column-gap:10px;row-gap:5px;">
+      <div class="row-fixed">
+        <p class="kicker">Scoreboards &#183; Premier Game of the Week</p>
+        <h1 class="hed">One of These Bars Cost $26</h1>
+        <p class="dek">Jefferson put up 36.4 of the Hineys&#8217; 113.80. Boom lost by 6.82.</p>
+      </div>
+      <div class="gow row-fixed">
+        <div class="gbars">
           <div><span style="font-size:10pt;font-weight:800;text-transform:uppercase;">Grimy Hineys</span> <span style="font-size:7pt;font-weight:600;letter-spacing:.14em;color:rgba(250,247,240,.6);">7-6</span></div>
           <div style="display:flex;height:28px;width:100%;">
-            <div style="width:68%;background:rgba(250,247,240,.9);color:var(--ink);display:flex;align-items:center;padding-left:7px;font-size:6.6pt;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;">Everybody else &#183; 77.40</div>
-            <div style="width:32%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:4px;border:2px solid #fff;box-sizing:border-box;"><span style="font-size:6pt;font-weight:900;letter-spacing:.06em;text-transform:uppercase;">JJ</span><span style="font-size:15pt;font-weight:900;">36.4</span></div>
+            <div style="width:68%;background:rgba(250,247,240,.9);color:var(--ink);display:flex;align-items:center;padding-left:7px;font-size:7pt;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;">Everybody else &#183; 77.40</div>
+            <div style="width:32%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:5px;border:2px solid var(--gold-lite);box-sizing:border-box;"><span style="font-size:7pt;font-weight:900;letter-spacing:.08em;text-transform:uppercase;">JJ</span><span style="font-size:15pt;font-weight:900;">36.4</span></div>
           </div>
           <div style="font-size:20pt;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;line-height:1;">113.80</div>
-          <div style="opacity:.6;"><span style="font-size:10pt;font-weight:800;text-transform:uppercase;">Boom Baum</span> <span style="font-size:7pt;font-weight:600;letter-spacing:.14em;">4-9</span></div>
-          <div style="display:flex;height:18px;width:100%;"><div style="width:94%;background:rgba(250,247,240,.45);color:var(--ink);display:flex;align-items:center;padding-left:7px;font-size:6.6pt;font-weight:800;letter-spacing:.04em;text-transform:uppercase;">The whole lineup</div></div>
+          <div style="color:rgba(250,247,240,.72);"><span style="font-size:10pt;font-weight:800;text-transform:uppercase;">Boom Baum</span> <span style="font-size:7pt;font-weight:600;letter-spacing:.14em;">4-9</span></div>
+          <div style="display:flex;height:18px;width:100%;"><div style="width:94%;background:rgba(250,247,240,.72);color:var(--ink);display:flex;align-items:center;padding-left:7px;font-size:7pt;font-weight:800;letter-spacing:.04em;text-transform:uppercase;">The whole lineup</div></div>
           <div style="font-size:20pt;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;line-height:1;opacity:.6;">106.98</div>
         </div>
         <div class="bubgrid">
           <div class="bubbles xl">
-            <small>Boom &#183; Sunday morning</small>
             <div class="bb">&#8220;I hope JJ scores 4 points&#8221;</div>
+            <small>Boom &#183; Sunday morning</small>
           </div>
           <div class="bubbles xl in">
-            <small>The Hineys &#183; Sunday, quarterback out with 0.4</small>
             <div class="bb">&#8220;Good thing I picked up JJ.&#8221;</div>
+            <small>The Hineys &#183; Sunday, quarterback out with 0.4</small>
           </div>
           <div class="bubbles xl" style="grid-column:1 / 3;">
-            <small>Boom &#183; Sunday afternoon</small>
             <div class="bb">&#8220;JJ already has his best game of his season&#8221;</div>
-          </div>
-          <div class="bubbles xl">
-            <div class="bb">&#8220;By the 1st quarter&#8221;</div>
-          </div>
-          <div class="bubbles xl in">
-            <small>The Hineys, to the Bush, their Week 14 opponent</small>
-            <div class="bb sm">&#8220;Chin up. Even if you lose next week you&#8217;re still in 2nd and I get in. Just food for thought&#8221;</div>
+            <small>Boom &#183; Sunday afternoon</small>
           </div>
         </div>
       </div>
 
       <div class="row-fixed ballshed">
-        <div class="bh-q"><small>Monday night &#183; The WillieNillies by 0.72 &#183; The Guy Next Door, watching</small>&#8220;Oh no balls!!!&#8221;</div>
-        <div class="bh-r"><small>The WillieNillies, 82.24 to 81.52</small>&#8220;Never a doubt&#8221;</div>
+        <div class="bh-q">&#8220;Oh no balls!!!&#8221;<small>The Guy Next Door, watching the WillieNillies win by 0.72</small></div>
+        <div class="bh-r">&#8220;Never a doubt&#8221;<small>The WillieNillies, 82.24 to 81.52</small></div>
       </div>
 
-      <div class="grid-2 row-fixed w13-sb sm" style="gap:.24in;">
+      <div class="grid-2 row-fixed w13-sb sm">
         <div>
-          <h2 class="sb-h" style="margin-bottom:3px;">Premier &#183; Week 13</h2>
+          <h2 class="sb-h">Premier &#183; Cap&#237;tulo 13</h2>
           <div class="strip"><div class="one"><b>Grimy Hineys</b><span class="sc">113.80</span><span class="l">Boom Baum</span><span class="sc l">106.98</span></div></div>
           <div class="strip"><div class="one"><b>The WillieNillies</b><span class="sc">82.24</span><span class="l">The Scott Ramsays</span><span class="sc l">81.52</span></div></div>
           <div class="strip"><div class="one"><b>Peens Bound n Down</b><span class="sc">112.02</span><span class="l">Texas Tornado&#8217;s Bush</span><span class="sc l">93.30</span></div><div class="note">Peens: &#8220;The bush must go&#8221; &#183; The Bush: &#8220;Yep. JJ bites again.&#8221;</div></div>
-          <div class="strip"><div class="one"><b>Jackin&#8217; Goff</b><span class="sc">138.72</span><span class="l">The Guy Next Door</span><span class="sc l">133.26</span></div><div class="note">The Guy Next Door, 4&#8209;9: &#8220;Not playing anyone on Monday night has been the secret to my recent run of success&#8221;</div></div>
+          <div class="strip"><div class="one"><b>Jackin&#8217; Goff</b><span class="sc">138.72</span><span class="l">The Guy Next Door</span><span class="sc l">133.26</span></div></div>
           <div class="strip"><div class="one"><b>No Gold, All Glory</b><span class="sc">142.06</span><span class="l">H-Town Holy Rollers</span><span class="sc l">78.12</span></div></div>
           <div class="strip"><div class="one"><b>Fart Toot Squeek</b><span class="sc">89.58</span><span class="l">Backdoor Heat</span><span class="sc l">73.62</span></div></div>
-          <table class="stand" style="margin-top:5px;">
+          <table class="stand">
             <tr><th></th><th></th><th>Premier</th><th>W-L</th><th style="text-align:right">PF</th></tr>
-            <tr><td class="rk">1</td><td class="mv">&#8593;</td><td>The WillieNillies <b style="color:var(--crimson);">x</b> <span class="tg">&#8220;Never a doubt&#8221;</span></td><td>11-2</td><td class="n">1609.1</td></tr>
-            <tr><td class="rk">2</td><td class="mv">&#8595;</td><td>Texas Tornado&#8217;s Bush <b style="color:var(--crimson);">x</b> <span class="tg">&#8220;my luck ran out&#8221;</span></td><td>11-2</td><td class="n">1551.4</td></tr>
+            <tr><td class="rk">1</td><td class="mv">&#8593;</td><td>The WillieNillies <b style="color:var(--crimson);">x</b></td><td>11-2</td><td class="n">1609.1</td></tr>
+            <tr><td class="rk">2</td><td class="mv">&#8595;</td><td>Texas Tornado&#8217;s Bush <b style="color:var(--crimson);">x</b></td><td>11-2</td><td class="n">1551.4</td></tr>
             <tr><td class="rk">3</td><td class="mv">&#183;</td><td>No Gold, All Glory <b style="color:var(--crimson);">x</b></td><td>9-4</td><td class="n">1613.4</td></tr>
             <tr><td class="rk">4</td><td class="mv">&#8593;</td><td>Grimy Hineys</td><td>7-6</td><td class="n">1381.7</td></tr>
             <tr><td class="rk">5</td><td class="mv">&#8593;</td><td>Fart Toot Squeek</td><td>6-7</td><td class="n">1564.4</td></tr>
@@ -3890,30 +4351,30 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
             <tr class="wc"><td class="rk">WC</td><td class="mv">&#183;</td><td>Jackin&#8217; Goff</td><td>6-7</td><td class="n">1513.9</td></tr>
             <tr><td class="rk">8</td><td class="mv">&#183;</td><td>H-Town Holy Rollers</td><td>5-8</td><td class="n">1433.6</td></tr>
             <tr><td class="rk">9</td><td class="mv">&#8593;</td><td>Peens Bound n Down</td><td>5-8</td><td class="n">1251.7</td></tr>
-            <tr><td class="rk">10</td><td class="mv">&#8595;</td><td>The Guy Next Door <span class="tg">&#8220;rock hard&#8221;</span></td><td>4-9</td><td class="n">1429.4</td></tr>
+            <tr><td class="rk">10</td><td class="mv">&#8595;</td><td>The Guy Next Door</td><td>4-9</td><td class="n">1429.4</td></tr>
             <tr><td class="rk">11</td><td class="mv">&#8595;</td><td>Boom Baum <span class="tg">&#8220;I am so mad&#8221;</span></td><td>4-9</td><td class="n">1361.7</td></tr>
             <tr><td class="rk">12</td><td class="mv">&#183;</td><td>The Scott Ramsays <b style="color:var(--muted);">e</b></td><td>4-9</td><td class="n">1130.9</td></tr>
           </table>
         </div>
         <div>
-          <h2 class="sb-h" style="margin-bottom:3px;">Champeens &#183; Week 13</h2>
-          <div class="strip"><div class="one"><b>Carlie Irsay</b><span class="sc">116.32</span><span class="l">Neaux Gold, All Glory</span><span class="sc l">114.10</span></div><div class="note">By 2.22, with Sam Roush at tight end: 0.0. Upstairs, Roush was dropped for a horseshoe.</div></div>
+          <h2 class="sb-h">Champeens &#183; Cap&#237;tulo 13</h2>
+          <div class="strip"><div class="one"><b>Carlie Irsay</b><span class="sc">116.32</span><span class="l">Neaux Gold, All Glory</span><span class="sc l">114.10</span></div><div class="note">By 2.22, with Sam Roush at tight end: 0.0. Upstairs, the Hineys offered to drop Roush for a horseshoe.</div></div>
           <div class="strip"><div class="one"><b>Chase Is My Leader</b><span class="sc">114.42</span><span class="l">Prime Lime Time</span><span class="sc l">107.16</span></div></div>
-          <div class="strip"><div class="one"><b>Amburgers</b><span class="sc">104.20</span><span class="l">Cowboys December Dirges</span><span class="sc l">68.24</span></div><div class="note">The Dirges, low score of either flight: &#8220;I wanna thank my team for all coordinating their underperformance for this week.&#8221;</div></div>
+          <div class="strip"><div class="one"><b>Amburgers</b><span class="sc">104.20</span><span class="l">Cowboys December Dirges</span><span class="sc l">68.24</span></div></div>
           <div class="strip"><div class="one"><b><span style="text-transform:lowercase;">jerry gm + jerry owner</span></b><span class="sc">112.48</span><span class="l">Mac Attack</span><span class="sc l">88.30</span></div></div>
           <div class="strip"><div class="one"><b>OKC Schlegstas</b><span class="sc">112.48</span><span class="l">Otter</span><span class="sc l">101.16</span></div></div>
           <div class="strip"><div class="one"><b>The Jackal</b><span class="sc">103.28</span><span class="l">Celery sticks</span><span class="sc l">84.32</span></div></div>
-          <table class="stand" style="margin-top:5px;">
+          <table class="stand">
             <tr><th></th><th></th><th>Champeens</th><th>W-L</th><th style="text-align:right">PF</th></tr>
             <tr><td class="rk">1</td><td class="mv">&#183;</td><td>Amburgers <b style="color:var(--crimson);">x</b></td><td>11-2</td><td class="n">1602.4</td></tr>
             <tr><td class="rk">2</td><td class="mv">&#183;</td><td>Chase Is My Leader <b style="color:var(--crimson);">x</b></td><td>10-3</td><td class="n">1515.4</td></tr>
             <tr><td class="rk">3</td><td class="mv">&#183;</td><td>Cowboys December Dirges <b style="color:var(--crimson);">x</b></td><td>8-5</td><td class="n">1517.5</td></tr>
             <tr><td class="rk">4</td><td class="mv">&#183;</td><td>Otter</td><td>7-6</td><td class="n">1400.2</td></tr>
             <tr><td class="rk">5</td><td class="mv">&#8593;</td><td>Carlie Irsay</td><td>7-6</td><td class="n">1331.2</td></tr>
-            <tr><td class="rk">6</td><td class="mv">&#8595;</td><td>Mac Attack <span class="tg">&#8220;burner phone&#8221;</span></td><td>6-7</td><td class="n">1425.8</td></tr>
+            <tr><td class="rk">6</td><td class="mv">&#8595;</td><td>Mac Attack</td><td>6-7</td><td class="n">1425.8</td></tr>
             <tr class="wc"><td class="rk">WC</td><td class="mv">&#183;</td><td>Neaux Gold, All Glory</td><td>5-8</td><td class="n">1488.7</td></tr>
             <tr><td class="rk">8</td><td class="mv">&#183;</td><td>OKC Schlegstas</td><td>6-7</td><td class="n">1410.5</td></tr>
-            <tr><td class="rk">9</td><td class="mv">&#183;</td><td>Celery sticks <span class="tg">&#8220;Be nice to me.&#8221;</span></td><td>5-8</td><td class="n">1360.8</td></tr>
+            <tr><td class="rk">9</td><td class="mv">&#183;</td><td>Celery sticks</td><td>5-8</td><td class="n">1360.8</td></tr>
             <tr><td class="rk">10</td><td class="mv">&#8593;</td><td>The Jackal</td><td>5-8</td><td class="n">1247.6</td></tr>
             <tr><td class="rk">11</td><td class="mv">&#8595;</td><td>Prime Lime Time</td><td>4-9</td><td class="n">1463.9</td></tr>
             <tr><td class="rk">12</td><td class="mv">&#183;</td><td><span style="text-transform:lowercase;">jerry gm + jerry owner</span></td><td>4-9</td><td class="n">1406.5</td></tr>
@@ -3921,49 +4382,50 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
         </div>
       </div>
 
+      <p class="legend row-fixed">Gold row: wild card, most points outside the top six &#183; <b style="color:var(--crimson);">x</b> clinched &#183; <b>e</b> eliminated &#183; arrows: move from Week 12</p>
       <div class="spacer"></div>
-      <div class="row-fixed claimtix line" style="margin-top:6px;">
-        <div class="cx-l"><small>Hemorrhoid prize, 1st place, of $7</small><b>$4</b></div>
-        <div class="cx-r"><small>Claimed early &#183; Amburgers, Champeens 11&#8209;2</small>&#8220;Can&#8217;t wait to get my hands on those $4 in the premier league next year&#8221;</div>
+      <div class="row-fixed claimtix line">
+        <div class="cx-l"><small>Hemorrhoid Game, 1st prize</small><b>$4</b></div>
+        <div class="cx-r">&#8220;Can&#8217;t wait to get my hands on those $4 in the premier league next year&#8221;<small>Amburgers, Champeens 11&#8209;2, claiming it early</small></div>
       </div>
-      <p class="wcrail agate row-fixed">Yellow line: wild card, most points outside the top six &#183; <b style="color:var(--crimson);">x</b> clinched &#183; <b>e</b> eliminated &#183; arrows: move from Week 12</p>
     </div>
-    <div class="folio"><span>Scoreboards &#183; Both Flights</span><span class="pg">W13 &#183; 10</span></div>
+    <div class="folio"><span>Scoreboards &#183; La Cuenta</span><span class="pg">W13 &#183; 10</span></div>
   </div>
 </section>
 <!-- 11 POINT AFTER + COLOPHON -->
-<section class="page">
+<section class="page w13 p-after">
   <div class="page-inner">
     <div class="runhead"><span class="sec">Point After</span><span class="iss">WEEK 13 &#183; The Last Word</span></div>
     <div class="flow">
-      <div class="row-fixed proxposter">
-        <div class="pp-top"><span>Pr&#243;ximo Cap&#237;tulo</span><span>Week 14 &#183; The last regular week</span></div>
-        <div class="pp-lab">The Bush, on what he does if Jefferson gets hurt</div>
-        <div class="pp-hq">&#8220;If that happens I&#8217;m taking back the Golden Horseshoe even if it&#8217;s already up someone else&#8217;s ass&#8221;</div>
-        <div class="pp-vs2">
-          <div class="c l"><small>El Ex</small><b>The Bush</b><em>11&#8209;2 &#183; had it all season</em></div>
-          <div class="v">VS</div>
-          <div class="c r"><small>El Nuevo</small><b>The Hineys</b><em>7&#8209;6 &#183; has it now</em></div>
-        </div>
-        <div class="pp-f"><span>Jefferson&#8217;s last game: 36.4</span><span>Win, and the Hineys are in</span><span>The Bush is in either way</span></div>
+      <div class="row-fixed">
+        <p class="kicker">Point After &#183; Pr&#243;ximo Cap&#237;tulo</p>
+        <h1 class="hed">The Bush Plays the Hineys</h1>
+        <p class="dek">Week 14, with Jefferson on the other side. The Bush is in either way. The Hineys win and they&#8217;re in.</p>
       </div>
-      <div class="spacer"></div>
+      <div class="row-fixed proxposter">
+        <div class="pp-top"><span>Pr&#243;ximo Cap&#237;tulo &#183; Week 14</span></div>
+        <div class="pp-hq">&#8220;If that happens I&#8217;m taking back the Golden Horseshoe even if it&#8217;s already up someone else&#8217;s ass&#8221;</div>
+        <div class="pp-lab">The Bush, on what he does if Jefferson gets hurt</div>
+        <div class="pp-vs2">
+          <div class="c l"><small>El Gal&#225;n</small><b>The Bush</b><em>11&#8209;2 &#183; had it all season</em><em>In either way</em></div>
+          <div class="v">VS</div>
+          <div class="c r"><small>El Ex</small><b>The Hineys</b><em>7&#8209;6 &#183; has it now</em><em>Win, and they&#8217;re in</em></div>
+        </div>
+      </div>
       <div class="row-fixed shoewall fin">
         <div class="plq">
           <div class="pl-l">
-            <b>Horseshoe, Formerly Golden</b>
+            <b>Horseshoe,<br/>Formerly Golden</b>
             <div class="md">Bronze, with some green. Lana Straw, 2026.</div>
             <div class="r"><span>Old address</span><span>Up the Bush, all season.</span></div>
             <div class="r"><span>New address</span><span>Up the Hineys, since Saturday night.</span></div>
-            <div class="r"><span>Price paid</span><span>$7, and Sam Roush&#8217;s roster spot.</span></div>
           </div>
           <div class="pl-w"><small>Washed</small>No.</div>
-          <div class="pl-c"><small>Note left with the exhibit &#183; The Hineys</small>&#8220;Thank you for the horseshoe [the Bush]&#8221;</div>
-          <div class="dn">Please do not touch the exhibit</div>
+          <div class="pl-c">&#8220;Thank you for the horseshoe [the Bush]&#8221;<small>Note left with the exhibit &#183; The Hineys</small></div>
         </div>
       </div>
       <div class="row-fixed finline">Fin</div>
-      <div class="colophon" style="margin-top:12px;">
+      <div class="colophon">
         LANA STRAW WEEKLY &#183; Week 13, 2026 &#183; Closed Dec. 9. Quotes are verbatim from the Discord. Scores and standings: ESPN. Bids and balances: the league&#8217;s auction bot.
       </div>
     </div>
