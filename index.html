@@ -3843,6 +3843,18 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
 .page.w13 .bzstrip .bz-stat span { font: normal 800 var(--t-label)/1.25 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .page.w13 .bzstrip .bz-stat b { font: normal 900 var(--t-lead)/1 var(--sans); color: var(--crimson); font-variant-numeric: tabular-nums; }
 
+/* Week 13: .fortune, the Point After fortune cookie (a cracked cookie + the paper slip). */
+.page.w13 .fortune { display: flex; align-items: center; gap: var(--s2); justify-content: center; }
+.page.w13 .fortune .fc-cookie { flex: 0 0 auto; }
+.page.w13 .fortune .fc-slip { flex: 0 1 520px; background: #fffdf6; border: var(--b-hair); padding: var(--s1) var(--s2); }
+.page.w13 .fortune .fc-q { font-family: Georgia, serif; font-style: italic; font-size: var(--t-lead); line-height: 1.25; color: #1a1612; }
+.page.w13 .fortune .fc-n { display: flex; justify-content: space-between; gap: var(--s2); margin-top: var(--s1); font-family: var(--sans); font-size: var(--t-label); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #8f1d2c; }
+.page.w13 .proxposter .pp-hq { font-size: 26pt; line-height: 1.04; }
+.page.w13 .shoewall.fin .plq { padding-top: var(--s2); padding-bottom: var(--s2); }
+.page.w13 .shoewall.fin .plq .pl-w { font-size: 64pt; }
+.page.w13 .fortune .fc-n { margin-top: 4px; }
+.page.w13 .fortune .fc-slip { padding: 5px var(--s2); }
+
 </style>
 <div class="rack">
 <section class="page cover novela w13">
@@ -4422,6 +4434,13 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
           </div>
           <div class="pl-w"><small>Washed</small>No.</div>
           <div class="pl-c">&#8220;Thank you for the horseshoe [the Bush]&#8221;<small>Note left with the exhibit &#183; The Hineys</small></div>
+        </div>
+      </div>
+      <div class="row-fixed fortune">
+        <svg class="fc-cookie" viewBox="0 0 120 64" width="96" height="51" aria-hidden="true"><path d="M8 40 C10 14 44 4 58 26 C46 34 34 44 26 58 C16 56 8 50 8 40 Z" fill="#d9a441" stroke="#8a5a14" stroke-width="2"/><path d="M112 40 C110 14 76 4 62 26 C74 34 86 44 94 58 C104 56 112 50 112 40 Z" fill="#d9a441" stroke="#8a5a14" stroke-width="2"/></svg>
+        <div class="fc-slip">
+          <div class="fc-q">&#8220;I&#8217;ll leave the Golden Horseshoe on the table when I leave for someone else to grab this year.&#8221;</div>
+          <div class="fc-n"><span>The Bush &#183; Saturday afternoon</span><span>Lucky numbers &#183; 19 &#183; 26 &#183; 36.4</span></div>
         </div>
       </div>
       <div class="row-fixed finline">Fin</div>
