@@ -3855,6 +3855,25 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
 .page.w13 .fortune .fc-n { margin-top: 4px; }
 .page.w13 .fortune .fc-slip { padding: 5px var(--s2); }
 
+/* Week 13: .exclusiva, a tabloid exclusive card that sits beside the museum placard on Point After (.beastrow makes the
+   .shoewall.fin row two columns: .ex-tag the hot-pink banner, .ex-q the quote with its kill line in b, .ex-by the label). */
+.page.w13 .shoewall.fin.beastrow { padding: 10px 14px; display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 0 14px; align-items: stretch; }
+.page.w13 .shoewall.fin.beastrow .plq { display: block; }
+.page.w13 .shoewall.fin.beastrow .plq .pl-l b { font-size: 13pt; white-space: nowrap; }
+.page.w13 .beastrow .plq .pl-c { font-size: 11pt; line-height: 1.05; }
+.page.w13 .shoewall.fin.beastrow .plq { padding: 10px 14px 8px; }
+.page.w13 .shoewall.fin.beastrow .plq .md { margin: 2px 0 5px; }
+.page.w13 .shoewall.fin.beastrow .plq .r.washed span:last-child { font-size: 22pt; font-style: italic; }
+.page.w13 .exclusiva { background: #fff; color: var(--ink); border: 3px solid #e0177a; transform: rotate(1.2deg); box-shadow: 0 4px 12px rgba(0,0,0,.55); padding: 0 12px 9px; display: flex; flex-direction: column; }
+.page.w13 .exclusiva .ex-tag { display: flex; justify-content: space-between; align-items: baseline; margin: 0 -12px 6px; padding: 5px 10px 4px; background: #e0177a; color: #fff; font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: var(--t-label); font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+.page.w13 .exclusiva .ex-tag span:first-child { font-family: Georgia, serif; font-style: italic; font-size: 14pt; letter-spacing: 0; text-transform: none; color: #ffe46b; }
+.page.w13 .exclusiva .ex-q { font-family: Georgia, serif; font-style: italic; font-size: 10pt; line-height: 1.2; flex: 1; }
+.page.w13 .exclusiva .ex-q b { display: block; margin-top: 4px; font-weight: 900; font-size: 14.5pt; line-height: 1.05; color: #c0105f; }
+.page.w13 .exclusiva .ex-by { margin-top: 7px; font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: var(--t-label); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.page.w13 .exclusiva .ex-plan { font-family: Georgia, serif; font-size: 9pt; line-height: 1.2; padding-bottom: 6px; margin-bottom: 5px; border-bottom: 1px dashed #e0177a; }
+.page.w13 .exclusiva .ex-plan small, .page.w13 .exclusiva .ex-step small { display: block; font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: var(--t-label); font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #c0105f; margin-bottom: 2px; }
+.page.w13 .fortune .finline { margin-left: var(--s3); }
+
 </style>
 <div class="rack">
 <section class="page cover novela w13">
@@ -4424,16 +4443,23 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
           <div class="c r"><small>El Ex</small><b>The Hineys</b><em>7&#8209;6 &#183; has it now</em><em>Win, and they&#8217;re in</em></div>
         </div>
       </div>
-      <div class="row-fixed shoewall fin">
+      <div class="row-fixed shoewall fin beastrow">
         <div class="plq">
           <div class="pl-l">
-            <b>Horseshoe,<br/>Formerly Golden</b>
+            <b>Horseshoe, Formerly Golden</b>
             <div class="md">Bronze, with some green. Lana Straw, 2026.</div>
             <div class="r"><span>Old address</span><span>Up the Bush, all season.</span></div>
             <div class="r"><span>New address</span><span>Up the Hineys, since Saturday night.</span></div>
+            <div class="r washed"><span>Washed</span><span>No.</span></div>
           </div>
-          <div class="pl-w"><small>Washed</small>No.</div>
           <div class="pl-c">&#8220;Thank you for the horseshoe [the Bush]&#8221;<small>Note left with the exhibit &#183; The Hineys</small></div>
+        </div>
+        <div class="exclusiva">
+          <div class="ex-tag"><span>&#161;Exclusiva!</span><span>Sexiest Man of the Year</span></div>
+          <div class="ex-plan"><small>The plan &#183; 1:14 p.m.</small>&#8220;&#8230;I lose the season and train vigorously for next 9 months and show up to Hammered Games in best shape of my life and win $7, I win 2027 Lana Straw&#160; Im good going forward.&#8221;</div>
+          <div class="ex-step"><small>The cover story &#183; 1:31 p.m.</small></div>
+          <div class="ex-q">&#8220;I can see it now &#8216;he was lost and uninformed but that pain made him a sexy love&#8209;making beast that wins Lana Straw back to back to back for years cause the game is his bitch. <b>Wow, I just got pregnant again talking about how good he is at the rules of Lana Steaw&#8217;&#8221;</b></div>
+          <div class="ex-by">The Bush, as his wife &#183; Monday</div>
         </div>
       </div>
       <div class="row-fixed fortune">
@@ -4442,8 +4468,8 @@ table.stand .tg { font-family: Georgia, serif; font-style: italic; font-weight: 
           <div class="fc-q">&#8220;I&#8217;ll leave the Golden Horseshoe on the table when I leave for someone else to grab this year.&#8221;</div>
           <div class="fc-n"><span>The Bush &#183; Saturday afternoon</span><span>Lucky numbers &#183; 19 &#183; 26 &#183; 36.4</span></div>
         </div>
+        <div class="finline">Fin</div>
       </div>
-      <div class="row-fixed finline">Fin</div>
       <div class="colophon">
         LANA STRAW WEEKLY &#183; Week 13, 2026 &#183; Closed Dec. 9. Quotes are verbatim from the Discord. Scores and standings: ESPN. Bids and balances: the league&#8217;s auction bot.
       </div>
